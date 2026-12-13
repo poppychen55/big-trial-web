@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大审判 · The Big Trial — 法律作为公共景观</title>
+<meta name="description" content="依据 Lawrence M. Friedman《The Big Trial: Law as Public Spectacle》制作的数字人文阅读：二十三宗案卷、八种剧本、一间法庭、一场你参与的审判。">
+<style>
+/* =========================================================
+   THE BIG TRIAL — 视觉系统
+   报纸版面 × 法庭速记 × 档案标签
+   ========================================================= */
+:root{
+  --paper:#f1eee4;
+  --paper-2:#e9e5d9;
+  --card:#fbf9f3;
+  --ink:#17140f;
+  --ink-2:#3c362c;
+  --muted:#6d6658;
+  --faint:#9b9384;
+  --red:#a92a1e;
+  --red-2:#c2402f;
+  --blue:#23415c;
+  --line:rgba(23,20,15,.16);
+  --line-2:rgba(23,20,15,.34);
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --sans:"PingFang SC","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --didot:"Didot","Playfair Display","Bodoni MT",Times,serif;
+  --cond:"Oswald","Haettenschweiler","Arial Narrow","Helvetica Neue",sans-serif;
+  --mono:"SFMono-Regular",Menlo,Consolas,monospace;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink-2);
+  font-family:var(--serif);font-size:16.5px;line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+  background-image:radial-gradient(rgba(23,20,15,.055) .5px,transparent .5px);
+  background-size:3px 3px;opacity:.55;mix-blend-mode:multiply;
+}
+img,svg{max-width:100%}
+a{color:inherit;text-decoration:none}
+button,select,input{font-family:inherit;color:inherit}
+::selection{background:rgba(169,42,30,.18)}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 30px}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:60;height:52px;
+  display:flex;align-items:center;
+  background:rgba(241,238,228,.93);backdrop-filter:blur(10px) saturate(1.2);
+  border-bottom:1px solid var(--line);
+  transform:translateY(-100%);transition:transform .45s cubic-bezier(.2,.7,.2,1);
+}
+.topbar.on{transform:none}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%}
+.tb-brand{display:flex;align-items:baseline;gap:9px;font-family:var(--didot);font-size:19px;letter-spacing:.02em;color:var(--ink);white-space:nowrap}
+.tb-brand i{font-style:normal;font-family:var(--sans);font-size:9px;letter-spacing:.24em;color:var(--faint);text-transform:uppercase}
+.nav-links{display:flex;gap:2px;overflow:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  font-family:var(--sans);font-size:11.5px;letter-spacing:.12em;color:var(--muted);
+  padding:6px 10px;border-radius:2px;white-space:nowrap;transition:.2s;
+}
+.nav-links a:hover{color:var(--ink);background:rgba(23,20,15,.05)}
+.nav-links a b{font-family:var(--serif);margin-right:4px;color:var(--red);font-weight:400}
+.nav-progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--red);width:0;transition:width .1s linear}
+
+/* ---------- 头版 ---------- */
+#cover{position:relative;padding:104px 0 0;z-index:2}
+.ear{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;
+  border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);
+  padding:8px 0;margin-bottom:26px;
+  font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+}
+.ear .c{text-align:center;white-space:nowrap}
+.ear .r{text-align:right}
+.masthead{text-align:center;margin:0 0 6px}
+.masthead h1{
+  font-family:var(--didot);font-weight:700;color:var(--ink);
+  font-size:clamp(44px,10.1vw,138px);line-height:.92;letter-spacing:-.035em;margin:0;
+}
+.masthead h1 em{font-style:italic;font-size:.96em}
+.mast-sub{
+  display:flex;align-items:center;justify-content:center;gap:26px;
+  margin:26px 0 0;font-family:var(--sans);font-size:10.5px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--red);
+}
+.mast-sub:before,.mast-sub:after{content:"";height:1px;width:clamp(20px,7vw,90px);background:var(--line-2)}
+.mast-sub span{color:var(--faint);letter-spacing:.2em}
+.hero-rule{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);height:5px;margin:22px 0 0}
+
+.lead-grid{
+  display:grid;grid-template-columns:1.25fr .78fr 1fr;gap:0;
+  border-bottom:1px solid var(--line-2);
+}
+.lead-grid > div{padding:30px 26px}
+.lead-grid > div + div{border-left:1px solid var(--line)}
+.lead-col p{margin:0 0 14px;font-size:16px;line-height:1.9;color:var(--ink-2)}
+.lead-col p:last-child{margin-bottom:0}
+.drop:first-letter{
+  float:left;font-family:var(--didot);font-size:64px;line-height:.78;
+  padding:6px 10px 0 0;color:var(--red);font-weight:700;
+}
+.lead-tag{font-family:var(--sans);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:12px}
+
+/* 半调照片版 */
+.plate{position:relative;padding:0!important;border-left:1px solid var(--line);display:flex;flex-direction:column}
+.plate-in{
+  position:relative;flex:1;min-height:250px;background:#ded9cb;overflow:hidden;
+  display:grid;place-items:center;
+}
+.plate-in::after{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(23,20,15,.42) 40%,transparent 41%);
+  background-size:4px 4px;opacity:.5;transition:opacity .35s;
+}
+.plate-in .ph-year{
+  position:relative;z-index:2;font-family:var(--didot);font-size:clamp(56px,7vw,86px);
+  color:var(--ink);letter-spacing:-.04em;opacity:.86;mix-blend-mode:multiply;
+}
+.plate-in .stamp{
+  position:absolute;z-index:3;right:16px;bottom:18px;transform:rotate(-8deg);
+  border:2.5px solid var(--red);color:var(--red);padding:6px 12px;
+  font-family:var(--cond);font-size:20px;letter-spacing:.14em;text-transform:uppercase;
+  background:rgba(251,249,243,.34);mix-blend-mode:multiply;
+}
+.plate-cap{
+  border-top:1px solid var(--line);padding:9px 12px;font-family:var(--sans);
+  font-size:9.5px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;
+}
+
+/* 数字栏 */
+.figures{display:flex;flex-direction:column;justify-content:center;gap:20px;padding:0 0 0 32px!important}
+.figures .fig{border-bottom:1px dotted var(--line-2);padding-bottom:16px}
+.figures .fig:last-child{border:none;padding-bottom:0}
+.fig b{display:block;font-family:var(--didot);font-size:38px;line-height:1;color:var(--ink);letter-spacing:-.02em}
+.fig b i{font-style:normal;font-size:15px;color:var(--red);margin-left:4px;font-family:var(--serif)}
+.fig span{display:block;margin-top:6px;font-family:var(--sans);font-size:11px;letter-spacing:.14em;color:var(--muted)}
+
+/* 电讯条 */
+.ticker{overflow:hidden;border-bottom:1px solid var(--line-2);background:rgba(23,20,15,.028);position:relative;z-index:2}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 58s linear infinite;padding:9px 0}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker b{
+  font-family:var(--sans);font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--muted);padding:0 18px;border-right:1px solid var(--line);white-space:nowrap;
+}
+.ticker b i{font-style:normal;color:var(--red);margin-right:8px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- 章节 ---------- */
+.sec{position:relative;padding:96px 0 84px;z-index:2}
+.sec + .sec{border-top:2px solid var(--ink)}
+.sec-head{display:grid;grid-template-columns:104px 1fr;gap:22px;align-items:start;margin-bottom:46px}
+.kicker{
+  font-family:var(--sans);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--red);
+  border-top:2px solid var(--red);padding-top:8px;line-height:1.7;
+}
+.kicker b{display:block;font-family:var(--serif);font-size:26px;letter-spacing:0;color:var(--red);margin-bottom:2px;font-weight:400}
+.sec-title{
+  font-family:var(--serif);font-weight:600;color:var(--ink);
+  font-size:clamp(28px,4.4vw,46px);line-height:1.25;margin:0;letter-spacing:.01em;
+}
+.sec-en{
+  font-family:var(--cond);font-size:13px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--faint);margin-top:10px;
+}
+.sec-lede{
+  max-width:640px;margin:0 0 0;font-size:16px;color:var(--ink-2);line-height:1.95;
+}
+.sec-lede em{font-style:normal;color:var(--ink);border-bottom:1px solid var(--red);padding-bottom:1px}
+
+/* 引言块 */
+.quote-block{
+  border-left:3px solid var(--red);padding:4px 0 4px 22px;margin:34px 0;
+}
+.quote-block q{
+  display:block;font-family:var(--didot);font-size:clamp(19px,2.4vw,25px);line-height:1.5;
+  color:var(--ink);quotes:none;font-style:italic;
+}
+.quote-block p{margin:10px 0 0;font-size:14px;color:var(--muted);line-height:1.8}
+.quote-block cite{
+  display:block;margin-top:10px;font-family:var(--sans);font-size:9.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--faint);font-style:normal;
+}
+
+/* 两套剧本 */
+.stories{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line-2);background:var(--card)}
+.story{padding:30px 28px}
+.story + .story{border-left:1px solid var(--line)}
+.story h4{margin:0 0 4px;font-family:var(--sans);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--faint)}
+.story h3{margin:0 0 14px;font-family:var(--serif);font-size:21px;color:var(--ink);font-weight:600}
+.story p{margin:0;font-size:15.5px;line-height:1.9}
+.story.a{transition:background .3s}
+.story.b h3{color:var(--blue)}
+.story.a h3{color:var(--red)}
+.story.dim{opacity:.45}
+.story:before{
+  content:"";display:block;height:3px;width:40px;margin-bottom:16px;background:var(--red);
+}
+.story.b:before{background:var(--blue)}
+.story-foot{
+  border-top:1px solid var(--line);padding:16px 28px;background:rgba(23,20,15,.03);
+  font-size:13.5px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.story-foot b{color:var(--ink);font-weight:600}
+
+/* 七种剧本 */
+.type-list{border-top:1px solid var(--line-2)}
+.type-row{
+  display:grid;grid-template-columns:52px 210px 1fr;gap:22px;
+  padding:24px 8px;border-bottom:1px solid var(--line);cursor:pointer;
+  transition:background .25s,padding .25s;align-items:start;
+}
+.type-row:hover{background:rgba(23,20,15,.035);padding-left:16px;padding-right:0}
+.type-no{font-family:var(--serif);font-size:15px;color:var(--red);border:1px solid var(--red);width:30px;height:30px;display:grid;place-items:center;border-radius:50%}
+.type-name{font-family:var(--serif);font-size:20px;color:var(--ink);font-weight:600;line-height:1.4}
+.type-name span{display:block;font-family:var(--cond);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-top:4px;font-weight:400}
+.type-def{font-size:15px;line-height:1.85;color:var(--ink-2);margin:0}
+.type-def .cite{font-family:var(--sans);font-size:10px;letter-spacing:.1em;color:var(--faint);margin-left:8px;white-space:nowrap}
+.type-extra{grid-column:2/-1;display:none;margin-top:14px}
+.type-row.open .type-extra{display:block}
+.type-extra q{font-family:var(--didot);font-style:italic;font-size:16.5px;color:var(--ink);display:block;border-left:2px solid var(--line-2);padding-left:14px}
+.type-extra p{margin:8px 0 0 16px;font-size:14px;color:var(--muted)}
+
+/* ---------- 案卷图鉴 ---------- */
+.docket-bar{
+  display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+  padding:16px 0;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line);
+  margin-bottom:26px;position:sticky;top:52px;background:rgba(241,238,228,.96);
+  backdrop-filter:blur(8px);z-index:20;
+}
+.chip{
+  font-family:var(--sans);font-size:11px;letter-spacing:.1em;color:var(--muted);
+  border:1px solid var(--line-2);background:transparent;padding:6px 12px;border-radius:2px;
+  cursor:pointer;transition:.2s;white-space:nowrap;
+}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.search{
+  margin-left:auto;border:1px solid var(--line-2);background:var(--card);
+  padding:7px 12px;font-family:var(--sans);font-size:12px;color:var(--ink);
+  width:180px;outline:none;border-radius:2px;
+}
+.search:focus{border-color:var(--red)}
+.dcount{font-family:var(--sans);font-size:10px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+
+.docket-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line-2);border-left:1px solid var(--line)}
+.case-card{
+  position:relative;padding:24px 22px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:transparent;cursor:pointer;transition:background .25s,transform .25s;min-height:250px;
+  display:flex;flex-direction:column;
+}
+.case-card:hover{background:var(--card);z-index:3;box-shadow:0 14px 34px -18px rgba(23,20,15,.5);transform:translateY(-2px)}
+.cc-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.cc-no{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--faint)}
+.cc-year{font-family:var(--serif);font-size:12px;color:var(--red);letter-spacing:.06em}
+.cc-head{
+  font-family:var(--cond);font-size:clamp(17px,1.6vw,21px);line-height:1.16;letter-spacing:.01em;
+  color:var(--ink);text-transform:uppercase;margin:0 0 10px;font-weight:600;
+}
+.cc-name{font-size:14.5px;color:var(--ink);font-weight:600;margin:0 0 3px;line-height:1.5}
+.cc-en{font-family:var(--sans);font-size:10px;letter-spacing:.1em;color:var(--faint);margin:0 0 14px;text-transform:uppercase}
+.cc-why{
+  font-size:13.5px;line-height:1.8;color:var(--muted);margin:0 0 14px;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.cc-foot{margin-top:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ttag{
+  font-family:var(--sans);font-size:9px;letter-spacing:.1em;padding:3px 7px;
+  border:1px solid var(--line-2);color:var(--muted);border-radius:2px;
+}
+.ring-dot{display:inline-block;width:5px;height:5px;border-radius:50%;border:1px solid var(--red);margin-left:auto}
+.case-card.ring .cc-no:after{content:" ◦";color:var(--red)}
+.empty{grid-column:1/-1;padding:60px 20px;text-align:center;color:var(--muted);font-size:14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* 抽屉 */
+.mask{position:fixed;inset:0;background:rgba(23,20,15,.34);opacity:0;pointer-events:none;transition:.35s;z-index:70;backdrop-filter:blur(2px)}
+.mask.on{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(560px,94vw);background:var(--card);z-index:80;
+  transform:translateX(102%);transition:transform .46s cubic-bezier(.22,.75,.2,1);
+  display:flex;flex-direction:column;box-shadow:-24px 0 60px -30px rgba(0,0,0,.5);
+  border-left:1px solid var(--line-2);
+}
+.drawer.on{transform:none}
+.dr-head{padding:28px 34px 22px;border-bottom:2px solid var(--ink);position:relative;flex:0 0 auto}
+.dr-close{
+  position:absolute;top:20px;right:20px;width:32px;height:32px;border:1px solid var(--line-2);
+  background:transparent;border-radius:50%;cursor:pointer;font-size:16px;color:var(--muted);line-height:1;
+  transition:.2s;
+}
+.dr-close:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.dr-kicker{font-family:var(--sans);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+.dr-title{font-family:var(--serif);font-size:27px;line-height:1.3;color:var(--ink);font-weight:600;margin:0 0 6px;padding-right:34px}
+.dr-en{font-family:var(--didot);font-style:italic;font-size:15px;color:var(--muted);margin:0 0 16px}
+.dr-meta{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--sans);font-size:10.5px;letter-spacing:.08em;color:var(--muted)}
+.dr-meta span{border-left:2px solid var(--red);padding-left:8px}
+.dr-body{overflow-y:auto;padding:26px 34px 60px;flex:1}
+.dr-body::-webkit-scrollbar{width:8px}
+.dr-body::-webkit-scrollbar-thumb{background:rgba(23,20,15,.2)}
+.dr-sec{margin-bottom:26px}
+.dr-sec h5{
+  font-family:var(--sans);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--faint);margin:0 0 9px;padding-bottom:7px;border-bottom:1px solid var(--line);
+}
+.dr-sec p{margin:0;font-size:15px;line-height:1.9;color:var(--ink-2)}
+.dr-kv{display:grid;grid-template-columns:76px 1fr;gap:8px 14px;font-size:14.5px}
+.dr-kv dt{font-family:var(--sans);font-size:10px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;padding-top:4px}
+.dr-kv dd{margin:0;color:var(--ink)}
+.vstamp{
+  display:inline-block;border:2px solid var(--red);color:var(--red);padding:5px 12px;
+  font-family:var(--cond);font-size:15px;letter-spacing:.12em;text-transform:uppercase;transform:rotate(-2deg);
+}
+.vstamp.not{border-color:var(--blue);color:var(--blue)}
+.vstamp.mixed{border-color:var(--muted);color:var(--muted)}
+.vstamp.none{border-style:dashed;border-color:var(--faint);color:var(--faint)}
+.dr-quote{border-left:3px solid var(--red);padding-left:16px;margin:0 0 10px}
+.dr-quote q{font-family:var(--didot);font-style:italic;font-size:16px;line-height:1.6;color:var(--ink);quotes:none;display:block}
+.dr-quote p{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
+.dr-tags{display:flex;gap:6px;flex-wrap:wrap}
+
+/* ---------- 法庭解剖 ---------- */
+.court-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:0;border:1px solid var(--line-2);background:var(--card)}
+.court-svg{padding:22px;border-right:1px solid var(--line);position:relative}
+.court-svg svg{display:block;width:100%;height:auto}
+.spot{cursor:pointer}
+.spot rect{fill:rgba(23,20,15,.035);stroke:var(--line-2);stroke-width:1;transition:.22s}
+.spot:hover rect{fill:rgba(169,42,30,.09);stroke:var(--red)}
+.spot.on rect{fill:rgba(169,42,30,.14);stroke:var(--red);stroke-width:1.6}
+.spot text{font-family:var(--serif);font-size:13px;fill:var(--ink-2);pointer-events:none}
+.spot.on text{fill:var(--red);font-weight:600}
+.spot .en{font-family:var(--sans);font-size:7.5px;letter-spacing:.14em;fill:var(--faint);text-transform:uppercase}
+.court-panel{padding:32px 30px;display:flex;flex-direction:column;justify-content:center}
+.court-panel .cp-no{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--red);margin-bottom:10px}
+.court-panel h3{font-family:var(--serif);font-size:24px;color:var(--ink);margin:0 0 6px;font-weight:600}
+.court-panel .cp-en{font-family:var(--cond);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--faint);margin-bottom:16px}
+.court-panel p{margin:0 0 12px;font-size:15px;line-height:1.9}
+.court-panel q{font-family:var(--didot);font-style:italic;font-size:15px;color:var(--ink);display:block;border-left:2px solid var(--line-2);padding-left:12px;margin-top:6px;quotes:none}
+.cp-nav{display:flex;gap:6px;margin-top:20px;flex-wrap:wrap}
+.cp-nav button{
+  font-family:var(--sans);font-size:10px;letter-spacing:.08em;border:1px solid var(--line);
+  background:transparent;padding:4px 8px;cursor:pointer;color:var(--muted);border-radius:2px;
+}
+.cp-nav button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* ---------- 你判 ---------- */
+.vlab{border:1px solid var(--line-2);background:var(--card)}
+.vhead{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  padding:16px 24px;border-bottom:2px solid var(--ink);
+}
+.vhead h3{margin:0;font-family:var(--serif);font-size:18px;color:var(--ink);font-weight:600}
+.vhead .vprog{font-family:var(--sans);font-size:10px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+.vbody{padding:30px 26px}
+.vcase{display:none}
+.vcase.on{display:block;animation:fade .4s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.vc-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.vc-top h4{margin:0;font-family:var(--serif);font-size:24px;color:var(--ink);font-weight:600}
+.vc-top span{font-family:var(--sans);font-size:11px;letter-spacing:.1em;color:var(--faint)}
+.vsides{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:22px}
+.vside{padding:18px 18px 18px 0;font-size:14.5px;line-height:1.85}
+.vside + .vside{border-left:1px solid var(--line);padding:18px 0 18px 18px}
+.vside b{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:8px}
+.vside.p b{color:var(--red)}
+.vside.d b{color:var(--blue)}
+.vbtns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.vbtn{
+  font-family:var(--serif);font-size:15px;padding:10px 22px;border:1px solid var(--ink);
+  background:transparent;color:var(--ink);cursor:pointer;transition:.2s;letter-spacing:.06em;border-radius:2px;
+}
+.vbtn:hover{background:var(--ink);color:var(--paper)}
+.vbtn.g{border-color:var(--red);color:var(--red)}
+.vbtn.g:hover{background:var(--red);color:var(--paper)}
+.vbtn.n{border-color:var(--blue);color:var(--blue)}
+.vbtn.n:hover{background:var(--blue);color:var(--paper)}
+.vreveal{
+  display:none;margin-top:22px;border-top:1px dashed var(--line-2);padding-top:20px;
+}
+.vreveal.on{display:block;animation:fade .4s}
+.vreveal .vr-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.vreveal .vr-row .vstamp{transform:rotate(-1.5deg)}
+.vreveal .match{font-family:var(--sans);font-size:11px;letter-spacing:.12em;color:var(--muted)}
+.vreveal .match b{color:var(--ink)}
+.vreveal p{margin:0 0 10px;font-size:14.5px;line-height:1.9;color:var(--ink-2)}
+.vreveal q{font-family:var(--didot);font-style:italic;color:var(--ink);display:block;font-size:15px;border-left:2px solid var(--red);padding-left:12px;quotes:none}
+.vnext{margin-top:16px;display:none}
+.vnext.on{display:inline-block}
+.vtally{
+  border-top:1px solid var(--line);padding:14px 24px;font-family:var(--sans);font-size:11px;
+  letter-spacing:.1em;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap;
+}
+.vtally b{color:var(--ink)}
+
+/* ---------- 媒介时代 ---------- */
+.media-wrap{border-top:2px solid var(--ink);position:relative}
+.media-track{display:grid;grid-template-columns:repeat(7,1fr);gap:0;border-bottom:1px solid var(--line-2)}
+.epoch{
+  position:relative;padding:22px 14px 18px;text-align:left;background:transparent;border:none;
+  border-right:1px solid var(--line);cursor:pointer;transition:background .25s;text-align:left;
+}
+.epoch:last-child{border-right:none}
+.epoch:hover{background:rgba(23,20,15,.035)}
+.epoch.on{background:var(--ink)}
+.epoch .e-year{font-family:var(--didot);font-size:20px;color:var(--ink);line-height:1;letter-spacing:-.01em}
+.epoch.on .e-year{color:var(--paper)}
+.epoch .e-name{margin-top:8px;font-family:var(--sans);font-size:10.5px;letter-spacing:.1em;color:var(--muted);line-height:1.6}
+.epoch.on .e-name{color:rgba(241,238,228,.75)}
+.epoch .e-dot{
+  width:7px;height:7px;border-radius:50%;border:1px solid var(--line-2);margin-bottom:12px;display:block;transition:.25s;
+}
+.epoch.on .e-dot{background:var(--red);border-color:var(--red);box-shadow:0 0 0 4px rgba(169,42,30,.22)}
+.media-panel{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:1px solid var(--line-2);background:var(--card);
+}
+.mp-text{padding:34px 30px;border-right:1px solid var(--line)}
+.mp-text h3{margin:0 0 4px;font-family:var(--serif);font-size:22px;color:var(--ink);font-weight:600}
+.mp-text .mp-y{font-family:var(--cond);font-size:11px;letter-spacing:.24em;color:var(--red);text-transform:uppercase;margin-bottom:14px}
+.mp-text p{margin:0 0 12px;font-size:15px;line-height:1.9}
+.mp-case{padding:34px 30px;display:flex;flex-direction:column;justify-content:center;background:rgba(23,20,15,.022)}
+.mp-case .mpc-k{font-family:var(--sans);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+.mp-case .mpc-t{font-family:var(--cond);font-size:22px;line-height:1.2;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
+.mp-case .mpc-d{font-size:14px;line-height:1.85;color:var(--muted);margin:0}
+.mp-case button{margin-top:16px;align-self:flex-start;font-family:var(--sans);font-size:10.5px;letter-spacing:.1em;background:transparent;border:1px solid var(--line-2);padding:6px 12px;cursor:pointer;color:var(--ink-2);border-radius:2px}
+.mp-case button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.media-scale{
+  display:flex;justify-content:space-between;align-items:center;padding:12px 0;
+  font-family:var(--sans);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);
+  border-bottom:1px solid var(--line);
+}
+.media-meter{height:3px;background:var(--paper-2);position:relative;flex:1;margin:0 14px}
+.media-meter i{position:absolute;left:0;top:0;bottom:0;background:var(--red);transition:width .5s}
+
+/* ---------- 头版生成器 ---------- */
+.forge{border:1px solid var(--ink);background:var(--card);display:grid;grid-template-columns:1fr 1fr}
+.forge-form{padding:34px 30px;border-right:1px solid var(--line-2)}
+.forge-form h3{margin:0 0 6px;font-family:var(--serif);font-size:21px;color:var(--ink);font-weight:600}
+.forge-form > p{margin:0 0 22px;font-size:13.5px;color:var(--muted);line-height:1.8}
+.field{margin-bottom:18px}
+.field label{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.field select{
+  width:100%;appearance:none;background:var(--paper);border:1px solid var(--line-2);
+  padding:10px 12px;font-family:var(--serif);font-size:14.5px;color:var(--ink);border-radius:2px;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);
+  background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+}
+.field select:focus{outline:none;border-color:var(--red)}
+.genbtn{
+  width:100%;margin-top:8px;padding:13px;background:var(--ink);color:var(--paper);border:none;
+  font-family:var(--serif);font-size:15px;letter-spacing:.18em;cursor:pointer;transition:.25s;border-radius:2px;
+}
+.genbtn:hover{background:var(--red);letter-spacing:.24em}
+.forge-out{padding:30px;display:flex;flex-direction:column;justify-content:center;background:rgba(23,20,15,.022);min-height:420px}
+.fo-empty{text-align:center;color:var(--faint);font-family:var(--sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;border:1px dashed var(--line-2);padding:50px 20px}
+.fo-paper{background:var(--card);border:1px solid var(--line-2);padding:22px 20px;box-shadow:0 10px 30px -20px rgba(0,0,0,.5)}
+.fo-dateline{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--ink);padding-bottom:6px;margin-bottom:14px}
+.fo-head{font-family:var(--cond);font-size:clamp(24px,3.2vw,36px);line-height:1.05;text-transform:uppercase;color:var(--ink);margin:0 0 10px;letter-spacing:.01em}
+.fo-sub{font-family:var(--serif);font-size:13.5px;color:var(--muted);line-height:1.7;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
+.fo-meta{display:flex;gap:10px;flex-wrap:wrap;font-family:var(--sans);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.fo-analysis{margin-top:18px;border-top:1px dashed var(--line-2);padding-top:14px;font-size:13.5px;line-height:1.85;color:var(--ink-2)}
+.fo-analysis b{color:var(--red);font-weight:600}
+
+/* ---------- 结语 ---------- */
+#close{padding:96px 0 80px;border-top:2px solid var(--ink);position:relative;z-index:2}
+.closing{max-width:760px;margin:0 auto;text-align:center}
+.closing .cq{font-family:var(--didot);font-style:italic;font-size:clamp(21px,2.8vw,31px);line-height:1.55;color:var(--ink);margin:0 0 18px}
+.closing .cq-zh{font-size:16px;color:var(--muted);margin:0 0 40px;line-height:1.9}
+.closing h2{font-family:var(--serif);font-size:clamp(24px,3.4vw,34px);color:var(--ink);margin:0 0 22px;font-weight:600;line-height:1.4}
+.closing p{font-size:16px;line-height:2;color:var(--ink-2);text-align:left;margin:0 0 18px}
+.closing p em{font-style:normal;color:var(--ink);font-weight:600;background:linear-gradient(transparent 62%,rgba(169,42,30,.14) 0)}
+.rule-orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:40px 0}
+.rule-orn:before,.rule-orn:after{content:"";height:1px;width:80px;background:var(--line-2)}
+.rule-orn span{font-family:var(--serif);color:var(--red);letter-spacing:.4em}
+
+.sources{
+  max-width:900px;margin:56px auto 0;border-top:1px solid var(--line-2);padding-top:26px;
+  display:grid;grid-template-columns:1fr 1fr;gap:34px;
+}
+.sources h4{font-family:var(--sans);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin:0 0 10px}
+.sources p,.sources li{font-size:12.5px;line-height:1.9;color:var(--muted)}
+.sources ul{margin:0;padding-left:16px}
+.sources b{color:var(--ink-2);font-weight:600}
+footer{border-top:2px solid var(--ink);padding:20px 0 30px;font-family:var(--sans);font-size:10px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ---------- 动效 ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- 响应 ---------- */
+@media (max-width:1000px){
+  .lead-grid{grid-template-columns:1fr 1fr}
+  .lead-grid .plate{display:none}
+  .lead-grid > div:nth-child(3){border-left:1px solid var(--line)}
+  .figures{flex-direction:row;flex-wrap:wrap;gap:16px}
+  .figures .fig{flex:1 1 40%;border-bottom:none;padding-bottom:0}
+  .sec-head{grid-template-columns:1fr;gap:12px}
+  .kicker{display:flex;align-items:baseline;gap:10px;border-top:2px solid var(--red)}
+  .kicker b{font-size:15px;margin:0}
+  .type-row{grid-template-columns:40px 1fr;gap:14px}
+  .type-def{grid-column:2}
+  .type-extra{grid-column:2}
+  .docket-grid{grid-template-columns:repeat(2,1fr)}
+  .court-grid{grid-template-columns:1fr}
+  .court-svg{border-right:none;border-bottom:1px solid var(--line)}
+  .media-track{grid-template-columns:repeat(4,1fr)}
+  .epoch{border-bottom:1px solid var(--line)}
+  .media-panel{grid-template-columns:1fr}
+  .mp-text{border-right:none;border-bottom:1px solid var(--line)}
+  .forge{grid-template-columns:1fr}
+  .forge-form{border-right:none;border-bottom:1px solid var(--line-2)}
+  .sources{grid-template-columns:1fr;gap:24px}
+}
+@media (max-width:720px){
+  body{font-size:15.5px}
+  .wrap{padding:0 18px}
+  #cover{padding-top:84px}
+  .ear{grid-template-columns:1fr;gap:6px;text-align:center;font-size:8.5px}
+  .ear .r{text-align:center}
+  .ear .l{display:none}
+  .masthead h1{font-size:clamp(38px,13vw,64px);line-height:.9}
+  .mast-sub{font-size:8px;letter-spacing:.2em;gap:8px}
+  .lead-grid{grid-template-columns:1fr}
+  .lead-grid .plate{display:flex;min-height:200px}
+  .lead-grid > div{padding:22px 18px}
+  .lead-grid > div + div{border-left:none;border-top:1px solid var(--line)}
+  .figures{flex-direction:row;padding-left:0!important}
+  .sec{padding:64px 0 56px}
+  .sec-title{font-size:26px}
+  .stories{grid-template-columns:1fr}
+  .story + .story{border-left:none;border-top:1px solid var(--line)}
+  .docket-grid{grid-template-columns:1fr}
+  .docket-bar{top:52px;gap:8px;padding:12px 0}
+  .search{margin-left:0;width:100%}
+  .drawer{width:100vw}
+  .dr-head{padding:22px 20px 18px}
+  .dr-body{padding:20px 20px 50px}
+  .vsides{grid-template-columns:1fr}
+  .vside + .vside{border-left:none;border-top:1px solid var(--line);padding:18px 0 0}
+  .vside{padding:16px 0}
+  .media-track{grid-template-columns:repeat(2,1fr)}
+  .closing p{text-align:left}
+  .sec-lede{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+}
+
+</style>
+</head>
+<body>
+
+<!-- ================= 顶栏 ================= -->
+<nav class="topbar" id="topbar">
+  <div class="wrap">
+    <a class="tb-brand" href="#cover">The Big Trial <i>数字人文阅读</i></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#thesis"><b>壹</b>何为头条审判</a>
+      <a href="#types"><b>贰</b>八种剧本</a>
+      <a href="#docket"><b>叁</b>案卷</a>
+      <a href="#court"><b>肆</b>法庭解剖</a>
+      <a href="#verdict"><b>伍</b>你来判</a>
+      <a href="#media"><b>陆</b>媒介</a>
+      <a href="#forge"><b>柒</b>造头条</a>
+      <a href="#close"><b>捌</b>结语</a>
+    </div>
+  </div>
+  <div class="nav-progress" id="navProgress"></div>
+</nav>
+
+<!-- ================= 头版 ================= -->
+<header id="cover">
+  <div class="wrap">
+    <div class="ear">
+      <span class="l">Lawrence M. Friedman · University Press of Kansas</span>
+      <span class="c">一九九五年十月三日 · 全美暂停的那个上午</span>
+      <span class="r">VOL. I — 数字版导览</span>
+    </div>
+
+    <div class="masthead">
+      <h1>The Big <em>Trial</em></h1>
+      <div class="mast-sub">Law as Public Spectacle <span>法律作为公共景观</span></div>
+    </div>
+    <div class="hero-rule"></div>
+
+    <div class="lead-grid">
+      <div class="lead-col">
+        <span class="lead-tag">导语 · The Lead</span>
+        <p class="drop">上午十点，判决传来：无罪。全美国的电视同时切到洛杉矶那间法庭。学校把学生放进有电视的休息室，交易所的成交量掉了下来，总统停下了手上的工作——一个国家的注意力，被十二个普通人用一句话接管。</p>
+        <p>劳伦斯·弗里德曼要问的不是辛普森有没有杀人。他要问的是：为什么一桩谋杀案，能让两亿人同时停下？为什么有些审判会成为"头条审判"，而绝大多数同样血腥的案件，连一行字都留不下来？</p>
+        <p>他的答案不在刑法里，而在报纸的发行量、陪审团的无知、我们对陌生人的恐惧，以及一个更古老的冲动——<em>正义必须被看见</em>。</p>
+      </div>
+
+      <div class="plate">
+        <div class="plate-in">
+          <span class="ph-year">1995</span>
+          <span class="stamp">Not&nbsp;Guilty</span>
+        </div>
+        <div class="plate-cap">Exhibit A · 电视时代的头版，不必有照片也能认出它</div>
+      </div>
+
+      <div class="figures">
+        <div class="fig"><b id="figCases">23</b><span>宗案卷 · 前 399 — 2002</span></div>
+        <div class="fig"><b id="figTypes">8</b><span>种可辨认的剧本</span></div>
+        <div class="fig"><b>200<i>年</i></b><span>作为一种社会现象的年龄</span></div>
+        <div class="fig"><b>1</b><span>个共同的问题：他是谁</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+</header>
+
+<!-- ================= 壹 · 何为头条审判 ================= -->
+<section class="sec" id="thesis">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker"><b>壹</b>I / THE RULES OF THE SHOW</div>
+      <div>
+        <h2 class="sec-title">一场审判，为什么需要观众</h2>
+        <div class="sec-en">Didactic Theater · 教学剧场</div>
+      </div>
+    </div>
+
+    <p class="sec-lede reveal">弗里德曼给这类案件下了一个朴素的定义：<em>"刑事审判，上了日报头条、常常是头版，在晚间新闻里占一份注意力，无论如何引发强烈公众兴趣"</em>（p2）。但他真正想说的是后半句——这类审判不是法律的失常，而是法律的<strong>常态功能被放大</strong>：它是一场公开的公民课。</p>
+
+    <blockquote class="quote-block reveal">
+      <q>They are public theater: the events take place in public and before a public audience (real and virtual) in a dramatic, theatrical way. All dramas have messages, of course; hence, headline trials can be labeled, if you wish, as didactic theater.</q>
+      <p>它们是公共剧场：事件发生在公众面前、在真实与虚拟的观众面前，以一种戏剧性的方式。所有戏剧都携带讯息——因此，头条审判可以被称作"教学剧场"。</p>
+      <cite>The Big Trial, p3</cite>
+    </blockquote>
+
+    <p class="sec-lede reveal">而构成这出戏的，从来不是一份事实，而是<strong>两个互相矛盾的故事</strong>。律师把证据编成情节，把人物编成角色，然后请陪审团选出更可信的那一版。同一批血迹、同一只手套，可以讲出完全相反的两个世界。</p>
+
+    <div class="stories reveal" style="margin-top:38px">
+      <div class="story a">
+        <h4>剧本 A · 控方</h4>
+        <h3>「一个控制欲极强的男人，终于动了手。」</h3>
+        <p>他有长期家暴的记录，她多次报警、写下恐惧。案发夜，她的门铃没有响过第二次。现场的血迹、车上的血、手套上的纤维、以及那串无法解释的时间空白，全部指向同一个方向。辩护方唯一能做的，是让陪审团不再相信警察。</p>
+      </div>
+      <div class="story b">
+        <h4>剧本 B · 辩方</h4>
+        <h3>「一个被栽赃的黑人，遇上了一群撒谎的警察。」</h3>
+        <p>采集血样的人带着种族偏见，在录音里说出那个词。证据链被污染：样本在常温下放置了数小时，手套在法庭上戴不进去。如果警察可以说谎，那么"证据"就只是他们希望陪审团相信的故事。合理怀疑，不需要另一个凶手，只需要一个不可靠的叙述者。</p>
+      </div>
+      <div class="story-foot">
+        <span>同一批物证，两套叙事，都是"真的"——<b>这正是审判的戏剧性所在</b></span>
+        <span style="font-family:var(--sans);font-size:10px;letter-spacing:.14em">THE PEOPLE v. O. J. SIMPSON, 1995</span>
+      </div>
+    </div>
+
+    <p class="sec-lede reveal" style="margin-top:38px">于是"真相"退到第二位。真正决定案件命运的，是谁的故事更符合陪审团对世界的想象。弗里德曼由此提出全书的核心：<em>大审判不是一个关于犯罪的故事，而是一个关于身份的故事</em>——被告是谁、受害者是谁、我们是谁。</p>
+  </div>
+</section>
+
+<!-- ================= 贰 · 八种剧本 ================= -->
+<section class="sec" id="types">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker"><b>贰</b>II / EIGHT SCRIPTS</div>
+      <div>
+        <h2 class="sec-title">把"耸动"拆开，是八种剧本</h2>
+        <div class="sec-en">A Rough Typology · 一个粗略的类型学</div>
+      </div>
+    </div>
+
+    <p class="sec-lede reveal">"头条审判"听起来像一种东西，其实是很多种。弗里德曼承认这些类型会互相重叠——辛普森案一个人就占了四种——但他坚持分类，因为<em>不同类型的案件，对社会的提问是不同的</em>。点击任意一行展开原书引文。</p>
+
+    <div class="type-list" id="typeList" style="margin-top:44px"></div>
+  </div>
+</section>
+
+<!-- ================= 叁 · 案卷 ================= -->
+<section class="sec" id="docket">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker"><b>叁</b>III / THE DOCKET</div>
+      <div>
+        <h2 class="sec-title">案卷：二十三宗头条</h2>
+        <div class="sec-en">From Athens to Guantánamo</div>
+      </div>
+    </div>
+
+    <p class="sec-lede reveal">从公元前 399 年的雅典，到 2002 年的关塔那摩。每一份案卷都能打开：罪名、判决、它为什么成为头条，以及弗里德曼用它论证了什么。带 <span style="color:var(--red)">◦</span> 标记者为本书归类的补充例证，其余均见于原书正文。</p>
+
+    <div class="docket-bar reveal">
+      <button class="chip on" data-t="all">全部</button>
+      <div id="typeChips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      <span class="dcount" id="dcount"></span>
+      <input class="search" id="dsearch" type="search" placeholder="搜索人、地、罪名…">
+    </div>
+
+    <div class="docket-grid" id="docketGrid"></div>
+  </div>
+</section>
+
+<!-- ================= 肆 · 法庭解剖 ================= -->
+<section class="sec" id="court">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker"><b>肆</b>IV / ANATOMY</div>
+      <div>
+        <h2 class="sec-title">一间法庭，六个位置</h2>
+        <div class="sec-en">Open to the Public</div>
+      </div>
+    </div>
+
+    <p class="sec-lede reveal">普通法审判的空间是被设计过的：谁坐得高、谁被围起来、谁必须站着说话、谁可以旁观。这些安排本身就是一套语法。点击图中的位置。</p>
+
+    <div class="court-grid reveal" style="margin-top:40px">
+      <div class="court-svg">
+        <svg viewBox="0 0 720 560" role="img" aria-label="法庭平面示意图">
+          <defs>
+            <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(23,20,15,.16)" stroke-width="1"/>
+            </pattern>
+          </defs>
+
+          <!-- 法官席 -->
+          <g class="spot" data-k="judge">
+            <rect x="268" y="52" width="184" height="72" rx="1"/>
+            <text x="360" y="86" text-anchor="middle">法官席</text>
+            <text class="en" x="360" y="104" text-anchor="middle">THE BENCH</text>
+          </g>
+          <!-- 陪审席 -->
+          <g class="spot" data-k="jury">
+            <rect x="36" y="72" width="196" height="104" rx="1"/>
+            <text x="134" y="120" text-anchor="middle">陪审席</text>
+            <text class="en" x="134" y="140" text-anchor="middle">JURY BOX</text>
+          </g>
+          <!-- 证人席 -->
+          <g class="spot" data-k="witness">
+            <rect x="492" y="72" width="192" height="96" rx="1"/>
+            <text x="588" y="116" text-anchor="middle">证人席</text>
+            <text class="en" x="588" y="136" text-anchor="middle">WITNESS STAND</text>
+          </g>
+          <!-- 记者席 -->
+          <g class="spot" data-k="press">
+            <rect x="492" y="196" width="192" height="96" rx="1"/>
+            <text x="588" y="240" text-anchor="middle">记者席</text>
+            <text class="en" x="588" y="260" text-anchor="middle">PRESS ROW</text>
+          </g>
+          <!-- 被告席 -->
+          <g class="spot" data-k="defense">
+            <rect x="248" y="204" width="216" height="96" rx="1"/>
+            <text x="356" y="246" text-anchor="middle">被告与律师席</text>
+            <text class="en" x="356" y="266" text-anchor="middle">DEFENSE TABLE</text>
+          </g>
+          <!-- 旁听席 -->
+          <g class="spot" data-k="gallery">
+            <rect x="36" y="370" width="648" height="128" rx="1"/>
+            <text x="360" y="424" text-anchor="middle">旁听席</text>
+            <text class="en" x="360" y="446" text-anchor="middle">THE GALLERY</text>
+            <g opacity=".5">
+              <line x1="60" y1="462" x2="660" y2="462" stroke="rgba(23,20,15,.2)"/>
+              <line x1="60" y1="482" x2="660" y2="482" stroke="rgba(23,20,15,.2)"/>
+            </g>
+          </g>
+
+          <!-- 场地 -->
+          <rect x="36" y="52" width="648" height="446" fill="none" stroke="rgba(23,20,15,.2)" stroke-dasharray="4 5"/>
+          <text x="36" y="528" font-family="Menlo,Consolas,monospace" font-size="8.5" letter-spacing="2" fill="#9b9384">COURTROOM · ELEVATION</text>
+          <text x="684" y="528" text-anchor="end" font-family="Menlo,Consolas,monospace" font-size="8.5" letter-spacing="2" fill="#9b9384">OPEN TO THE PUBLIC</text>
+        </svg>
+      </div>
+      <div class="court-panel" id="courtPanel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 伍 · 你来判 ================= -->
+<section class="sec" id="verdict">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker"><b>伍</b>V / YOU BE THE JURY</div>
+      <div>
+        <h2 class="sec-title">你来判，然后看看陪审团怎么判</h2>
+        <div class="sec-en">Was Justice Done?</div>
+      </div>
+    </div>
+
+    <p class="sec-lede reveal">"正义是否伸张"是书里反复出现的问题，也是公众在每桩大案后不肯放下的问题。下面五宗案卷，只给你控辩双方各一段话——没有证据细节，没有专家证词，只有两个故事。凭直觉投票。</p>
+
+    <div class="vlab reveal" style="margin-top:38px">
+      <div class="vhead">
+        <h3 id="vTitle">案卷 01 / 05</h3>
+        <span class="vprog" id="vProg">你是陪审员 · 全场唯一必须表态的人</span>
+      </div>
+      <div class="vbody" id="vBody"></div>
+      <div class="vtally" id="vTally"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 陆 · 媒介 ================= -->
+<section class="sec" id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker"><b>陆</b>VI / ENTER THE MEDIA</div>
+      <div>
+        <h2 class="sec-title">媒介先于案件</h2>
+        <div class="sec-en">The Medium Makes the Headline</div>
+      </div>
+    </div>
+
+    <p class="sec-lede reveal">弗里德曼的论断很硬：作为一种社会现象，头条审判<em>不超过两百年</em>；它不可能早于"头条"而存在（p119, p137）。在没有便士报的年代，一桩血案传不出三百英里，再残忍也成不了"世纪审判"。选择下面七个时刻，看技术如何改变审判的可见度。</p>
+
+    <div class="media-scale reveal">
+      <span>1690</span>
+      <div class="media-meter"><i id="mediaMeter" style="width:8%"></i></div>
+      <span>今天</span>
+    </div>
+
+    <div class="media-wrap reveal">
+      <div class="media-track" id="mediaTrack"></div>
+      <div class="media-panel" id="mediaPanel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 柒 · 造头条 ================= -->
+<section class="sec" id="forge">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker"><b>柒</b>VII / FRONT PAGE</div>
+      <div>
+        <h2 class="sec-title">造一个头条，看它会不会成立</h2>
+        <div class="sec-en">The Headline Machine</div>
+      </div>
+    </div>
+
+    <p class="sec-lede reveal">什么样的案件才能上头条？弗里德曼的答案不是"够不够惨"，而是<strong>身份、谜团、时机与媒介</strong>的组合。随便选三个条件，看看在书里的逻辑下，它会不会成为一桩"头条审判"——以及它最像哪一宗真实案卷。</p>
+
+    <div class="forge reveal" style="margin-top:38px">
+      <div class="forge-form">
+        <h3>三个变量</h3>
+        <p>这些选项不是随机的：每一项都对应书里的一种机制。</p>
+        <div class="field">
+          <label for="fDef">被告是谁</label>
+          <select id="fDef">
+            <option value="celebrity">名人（演员、球星、明星律师）</option>
+            <option value="wealth">富豪或继承人</option>
+            <option value="politician">国会议员 / 高官</option>
+            <option value="outsider">移民、外来者、少数群体</option>
+            <option value="nobody">无名者（普通市民）</option>
+            <option value="youth">少年 / 大学生</option>
+            <option value="terrorist">政治暴力者</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fCrime">被控何罪</label>
+          <select id="fCrime">
+            <option value="murder">谋杀</option>
+            <option value="sex">性丑闻 / 风化案</option>
+            <option value="spy">间谍 / 叛国</option>
+            <option value="fraud">诈骗 / 贪腐</option>
+            <option value="kidnap">绑架</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fEra">发生在哪一年</label>
+          <select id="fEra">
+            <option value="1750">1750 · 殖民时期</option>
+            <option value="1850">1850 · 便士报时代</option>
+            <option value="1900">1900 · 黄色报纸</option>
+            <option value="1935">1935 · 广播与照片</option>
+            <option value="1975">1975 · 电视</option>
+            <option value="1995">1995 · 有线电视</option>
+            <option value="2015">2015 · 社交网络</option>
+          </select>
+        </div>
+        <button class="genbtn" id="genBtn">落版 · PRINT IT</button>
+      </div>
+      <div class="forge-out" id="forgeOut">
+        <div class="fo-empty">尚未落版<br><span style="letter-spacing:.1em">选择三个变量，按"落版"</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 捌 · 结语 ================= -->
+<section id="close">
+  <div class="wrap">
+    <div class="closing">
+      <div class="rule-orn reveal"><span>❦</span></div>
+      <p class="cq reveal">"Usually, in a headline trial, a solitary individual was in the dock, but the message could be larger and broader."</p>
+      <p class="cq-zh reveal">通常，在一场头条审判里，被告席上只坐着一个人；但这场审判传递的讯息，可以更大、更宽。</p>
+
+      <h2 class="reveal">一个人的罪，一个时代的自我诊断</h2>
+      <p class="reveal">弗里德曼在结尾说了一句很朴素的话：大审判把规则、角色、规范与惩罚<em>变成活的、有呼吸的、有血有肉的东西</em>（p166）。法律条文是冷的，审判是热的；条文说"不得杀人"，审判让整个社会围观一个人为什么杀了人，并在围观中重新确认自己是谁。</p>
+      <p class="reveal">所以这本书真正写的不是法律史。它写的是两百年来，我们如何用一间法庭、十二个普通人和一群记者，来处理那些我们自己不敢直视的问题：阶级会不会保护凶手，名望能不能买断正义，陌生人为什么可怕，以及——如果罪就藏在我们家里，我们还认得出自己吗。</p>
+      <p class="reveal">下一次你在手机上刷到一场"世纪审判"，不妨想一想：你是在看正义，还是在看一场关于你自己的戏。</p>
+
+      <div class="rule-orn reveal"><span>❦</span></div>
+    </div>
+
+    <div class="sources">
+      <div>
+        <h4>底本 · Source</h4>
+        <p><b>Lawrence M. Friedman, <i>The Big Trial: Law as Public Spectacle</i></b>, University Press of Kansas, 2015（xiv + 248 pp.）。本页所有英文引文与页码均出自该书正文，中文为本站译文；页码为原书页码，可在纸本或 PDF 中按 +16 页对应。</p>
+        <p style="margin-top:10px">全书十四章的结构（法律与它的观众／公开的审判／政治审判／腐败与欺诈／正义是否伸张／小报审判／名人审判／谜与身份／花苞里的虫／原因何在／我们是谁／媒介登场／瞬间成名／结语）构成本站的骨架。</p>
+      </div>
+      <div>
+        <h4>方法与说明 · Notes</h4>
+        <ul>
+          <li>二十三份案卷中，二十宗明确见于原书正文；斯科普斯案、罗森伯格案、曼森案作为同类型的补充例证收入，以 <span style="color:var(--red)">◦</span> 标出。</li>
+          <li>媒介年表依第十二章论点整理，个别年代采用通行的媒介史分期，非原书原文。</li>
+          <li>所有图像（半调照片版、印章、法庭示意图）均为 CSS 与 SVG 绘制，不使用原书照片，以避免版权问题，也避免让"影像"替你判断。</li>
+          <li>「你来判」中五个案件均有真实判决记录，书中对部分案件给出了自己的评断；你的选择只与陪审团对照，不作对错判定。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <span>The Big Trial · 数字人文阅读 · 2026</span>
+      <span>判决从不由一个人做出，但总由一个人承担</span>
+    </div>
+  </footer>
+</section>
+
+<script>
+/* =========================================================
+   THE BIG TRIAL — 数据层
+   引自 Lawrence M. Friedman, The Big Trial: Law as Public
+   Spectacle (University Press of Kansas, 2015)
+   页码为原书页码（PDF 页码 = 原书页码 + 16）
+   ========================================================= */
+
+window.BOOK = {
+  title: 'The Big Trial',
+  subtitle: 'Law as Public Spectacle',
+  author: 'Lawrence M. Friedman',
+  press: 'University Press of Kansas, 2015',
+  pages: 172
+};
+
+window.TYPES = [
+  {
+    k: 'political', no: '壹', zh: '政治审判', en: 'Political Trials',
+    cite: '第三章',
+    def: '最古老、也最显眼的一类。审判是国家的行为——"原告永远是国家"（p31）。它的目的未必是定罪，而是让某种讯息抵达某种听众：反抗的下场、忠诚的价格、恐惧的形状。',
+    quote: 'These trials sent the message: Defy, anger, or threaten the king (or queen or leader) at your peril.',
+    quoteZh: '这些审判传递一个讯息：违抗、激怒或威胁国王（女王、领袖）者，后果自负。',
+    page: 30
+  },
+  {
+    k: 'corruption', no: '贰', zh: '腐败与欺诈', en: 'Corruption and Fraud',
+    cite: '第四章',
+    def: '政治审判的近亲，专门处理"高位者的罪"。弹劾是它的特殊形态——一种为公职人员预留的"代用审判"（a special form of trial reserved for high officeholders, p53）。',
+    quote: 'Impeachment is the first step in a process: the House draws up articles, while the actual trial takes place in the Senate.',
+    quoteZh: '弹劾只是程序的第一步：众议院提出弹劾条款，真正的审判发生在参议院。',
+    page: 53
+  },
+  {
+    k: 'justice', no: '叁', zh: '正义是否伸张？', en: 'Was Justice Done?',
+    cite: '第五章',
+    def: '这一类的被告不只是某人，而是整个司法过程。辩护无力、证据薄弱、法官偏袒、陪审团受威胁——案件之所以出名，恰恰因为"判错了"。它把法庭变成了被告席。',
+    quote: 'These are cases that became famous, or infamous, because of the way the judge or prosecutor behaved.',
+    quoteZh: '这些案件之所以出名——或声名狼藉——是因为法官或检察官的所作所为。',
+    page: 62
+  },
+  {
+    k: 'tabloid', no: '肆', zh: '小报审判', en: 'Tabloid Trials',
+    cite: '第六章',
+    def: '从一桩耸动、血腥、带着性意味的罪行里流出来的审判。它的语法属于报纸：标题要大、细节要腥、人物要能连载。',
+    quote: 'A tabloid trial—that is, a trial that flowed out of a sensational and lurid crime.',
+    quoteZh: '所谓小报审判——即由一桩耸动而腥膻的罪行所流出的审判。',
+    page: 2
+  },
+  {
+    k: 'celebrity', no: '伍', zh: '名人审判', en: 'Celebrity Trials',
+    cite: '第七、十三章',
+    def: '或被告有名，或死者有名，或两者皆然。这类案件之所以上头条，不是因为罪行，而是因为名字。而审判又会反过来生产新的名人：法官、律师、证人，全都成了明星。',
+    quote: 'These trials make headlines, not so much because of the crime itself but because either the victim or the defendant, or both, are famous.',
+    quoteZh: '这类审判成为头条，与其说因为罪行本身，不如说因为受害者或被告——或两者——是名人。',
+    page: 86
+  },
+  {
+    k: 'whodunit', no: '陆', zh: '谜案', en: 'Mystery and Identity',
+    cite: '第八章',
+    def: '吸引力有一部分来自谜本身：他到底做了没有？当事实悬而未决，公众就被征召进陪审团席，一边看戏一边投票。谜越久，戏越长。',
+    quote: 'Who killed President Garfield, but are we sure about O. J. Simpson?',
+    quoteZh: '谁杀了加菲尔德总统，我们很清楚；但辛普森呢，我们确定吗？',
+    page: 3
+  },
+  {
+    k: 'worm', no: '柒', zh: '虫在花苞里', en: 'The Worm in the Bud',
+    cite: '第九章',
+    def: '最令人不安的一类：它把社会本身放上审判台。一个体面人、一座安静小镇、一种被视为理所当然的生活方式——罪案像是从内部蛀出来的洞。它的恐怖不在于陌生人，而在于"我们中的一个"。',
+    quote: 'The notion of a worm in the bud, the idea that an unmarried, straitlaced, church-going woman from polite, bourgeois society was capable of such an awful crime.',
+    quoteZh: '"花苞里的虫"——那个念头：一个未婚、拘谨、常上教堂的、来自体面市民社会的女人，竟能犯下如此可怕的罪。',
+    page: 4
+  },
+  {
+    k: 'panic', no: '捌', zh: '道德恐慌', en: 'Moral Panic',
+    cite: '第一章',
+    def: '数量不大但极重要的一组：整个社群相信邪恶正在蔓延，于是审判变成驱邪。塞勒姆是原型，而它并未真正结束——只是换了罪名。',
+    quote: 'Finally, a small but important group of cases flows out of moral panic.',
+    quoteZh: '最后，有一小群但相当重要的案件，源自道德恐慌。',
+    page: 4
+  }
+];
+
+window.CASES = [
+  {
+    id: 'socrates', no: '01', year: -399, yl: '前 399', era: '古代',
+    zh: '苏格拉底的审判', en: 'The Trial of Socrates',
+    place: '雅典', charge: '不敬城邦之神 · 败坏青年',
+    defendant: '苏格拉底', victim: '（国家）',
+    verdict: '有罪 · 饮鸩', vt: 'guilty',
+    types: ['political'],
+    headline: 'SOCRATES CONDEMNED',
+    why: '城邦用一次合法程序，处死了自己最著名的批评者。它奠定了此后两千三百年政治审判的模板：程序可以完备，结论早已写好。',
+    detail: '公元前 399 年，七十岁的苏格拉底被三名公民起诉。五百人陪审团以微弱多数判其有罪，他拒绝逃亡，在狱中饮下毒芹汁。审判的每一个环节都符合雅典法律——这正是它令人不寒而栗的地方。',
+    bookArg: '弗里德曼用苏格拉底作为"政治审判"的最早标本：审判是国家对"意义"的争夺，而不仅是事实的认定。',
+    ring: false
+  },
+  {
+    id: 'joan', no: '02', year: 1431, yl: '1431', era: '古代',
+    zh: '圣女贞德的审判', en: 'The Trial of Joan of Arc',
+    place: '鲁昂', charge: '异端 · 穿男装',
+    defendant: '贞德', victim: '（王权与教会）',
+    verdict: '有罪 · 火刑', vt: 'guilty',
+    types: ['political', 'panic'],
+    headline: 'MAID OF ORLEANS BURNED',
+    why: '她赢过战争，却输给了程序。审判要处理的不是她做了什么，而是她代表什么——一个不服从性别与教权秩序的身体。',
+    detail: '1431 年，十九岁的贞德在鲁昂受审，被控异端。审讯记录里充满对她"穿男装""自称听见神谕"的追问：这是一场关于身份合法性的审判。她被判火刑，二十五年后平反。',
+    bookArg: '书中把贞德与安妮·博林并列，说明旧制度下的政治审判常常"结果早已注定"：国王（或教会）总是赢家。',
+    ring: false
+  },
+  {
+    id: 'boleyn', no: '03', year: 1536, yl: '1536', era: '古代',
+    zh: '安妮·博林的审判', en: 'The Trial of Anne Boleyn',
+    place: '伦敦', charge: '通奸 · 叛国',
+    defendant: '安妮·博林', victim: '（王权）',
+    verdict: '有罪 · 斩首', vt: 'guilty',
+    types: ['political'],
+    headline: 'QUEEN AND BROTHER CONVICTED',
+    why: '她曾是这场权力游戏的赢家，最后成了它的耗材。审判的功能是把政治清除包装成道德清算。',
+    detail: '1536 年，亨利八世的第二任王后安妮·博林被控与多名男子通奸（包括自己的弟弟），以叛国罪受审。她被判死刑，5 月 19 日在伦敦塔被斩首。指控的可靠性至今仍有争议。',
+    bookArg: '"She lost both her position and her head."（p30）书中以此说明：政治审判是一场给所有人看的教学——包括给下一个王后看。',
+    ring: false
+  },
+  {
+    id: 'salem', no: '04', year: 1692, yl: '1692', era: '近代',
+    zh: '塞勒姆女巫审判', en: 'The Salem Witch Trials',
+    place: '马萨诸塞 塞勒姆', charge: '巫术',
+    defendant: '数十名镇民', victim: '（社群本身）',
+    verdict: '19 人绞死 · 1 人压死', vt: 'guilty',
+    types: ['panic', 'political'],
+    headline: 'WITCHCRAFT IN SALEM',
+    why: '没有人相信自己在作恶。这正是一切道德恐慌的起点：恐惧一旦成为共识，证据就会自己长出来。',
+    detail: '1692 年，塞勒姆镇的一群少女指认邻居施巫。指控像传染病一样扩散，二十人被杀。多数指控对象是边缘女性，但也有富裕的农场主与船主——恐慌不讲阶级，只讲谁更像"异类"。',
+    bookArg: '书中把塞勒姆作为"道德恐慌"的原型（p4），并指出这类案件会周期性回归——只是罪名换成了别的。',
+    ring: false
+  },
+  {
+    id: 'sickles', no: '05', year: 1859, yl: '1859', era: '19 世纪',
+    zh: '西克尔斯枪杀案', en: 'The Sickles Trial',
+    place: '华盛顿特区', charge: '谋杀',
+    defendant: '丹尼尔·西克尔斯（国会议员）', victim: '菲利普·巴顿·基',
+    verdict: '无罪 · 首例"临时精神失常"辩护成功', vt: 'not',
+    types: ['celebrity', 'tabloid'],
+    headline: 'CONGRESSMAN ACQUITTED',
+    why: '被告是国会议员，死者在白宫旁被枪杀，辩护理由是"我一时疯了"。它开创了一种此后被反复使用、也反复被质疑的辩护技术。',
+    detail: '1859 年 2 月 27 日，西克尔斯在拉法耶特广场（白宫对面）当街枪杀妻子情夫基。他的律师团队主张"临时性精神失常"（temporary insanity），陪审团采信，无罪开释。',
+    bookArg: '书中把西克尔斯放进"名人被告"序列（p160）：有钱、有位、有最好的律师——这三件事在头条审判里高度相关。',
+    ring: false
+  },
+  {
+    id: 'walworth', no: '06', year: 1873, yl: '1873', era: '19 世纪',
+    zh: '沃尔沃思弑父案', en: 'The Walworth Parricide',
+    place: '纽约', charge: '谋杀（弑父）',
+    defendant: '弗兰克·沃尔沃思', victim: '塞缪尔·沃尔沃思',
+    verdict: '二级谋杀 · 终身监禁', vt: 'guilty',
+    types: ['tabloid', 'worm'],
+    headline: 'SON SHOOTS FATHER IN HOTEL',
+    why: '一个"最好的家庭"当街崩解。十九世纪的读者第一次发现：体面是可以被撕开的，而且撕开的地方就在自己家客厅。',
+    detail: '1873 年 6 月，弗兰克·沃尔沃思在纽约一家酒店大堂枪杀父亲——一位声名显赫的律师。他声称是为了保护母亲与妹妹的名誉。全城报纸连续数周以头版跟进。',
+    bookArg: '书中把沃尔沃思家与博登家并置（p160）：地方上的显赫人物，一旦涉案，就不再是地方新闻。',
+    ring: false
+  },
+  {
+    id: 'guiteau', no: '07', year: 1881, yl: '1881', era: '19 世纪',
+    zh: '加菲尔德总统遇刺案', en: 'The Guiteau Trial',
+    place: '华盛顿特区', charge: '谋杀总统',
+    defendant: '查尔斯·吉托', victim: '詹姆斯·加菲尔德总统',
+    verdict: '有罪 · 绞刑', vt: 'guilty',
+    types: ['celebrity', 'political'],
+    headline: 'PRESIDENT GARFIELD SHOT',
+    why: '死者是美国总统——"名人受害者"的极端形态。但真正让报纸卖疯的是凶手本人：他在法庭上朗诵自己写的诗。',
+    detail: '1881 年 7 月 2 日，吉托在华盛顿火车站向加菲尔德开枪，总统于 9 月去世。审判中吉托坚持自己"受神指派"，当庭朗读长诗、咒骂法官。陪审团驳回精神失常辩护，1882 年 6 月他被绞死。',
+    bookArg: '"Who killed President Garfield, but are we sure about O. J. Simpson?"（p3）书中用它对比"谜案"：有时候我们确定凶手，却仍不确定正义。',
+    ring: false
+  },
+  {
+    id: 'borden', no: '08', year: 1892, yl: '1892', era: '19 世纪',
+    zh: '莉齐·博登案', en: 'The Lizzie Borden Case',
+    place: '马萨诸塞 福尔里弗', charge: '双杀（斧）',
+    defendant: '莉齐·博登', victim: '安德鲁与艾比·博登',
+    verdict: '无罪', vt: 'not',
+    types: ['worm', 'whodunit'],
+    headline: 'BORDEN PARENTS AXED',
+    why: '"花苞里的虫"的教科书案例：一个未婚、上教堂、任主日学教师的体面女性，被控用斧头砍死父亲与继母十九下。体面本身成了最强的悬念。',
+    detail: '1892 年 8 月 4 日上午，博登夫妇在家中遭斧击身亡。莉齐是家中唯一在场的成年人。她被起诉，1893 年受审，陪审团十二人一致裁定无罪。她此后再未离开福尔里弗。',
+    bookArg: '书中反复回到博登案（ch9）：它之所以"从未真正结束"，是因为它问的不是"谁干的"，而是"我们身边的人可能是谁"。',
+    ring: false
+  },
+  {
+    id: 'dreyfus', no: '09', year: 1894, yl: '1894', era: '19 世纪',
+    zh: '德雷福斯案', en: 'The Dreyfus Affair',
+    place: '巴黎', charge: '叛国 · 间谍',
+    defendant: '阿尔弗雷德·德雷福斯', victim: '（国家机密）',
+    verdict: '有罪 → 1899 赦免 → 1906 平反', vt: 'mixed',
+    types: ['justice', 'political'],
+    headline: 'DREYFUS GUILTY',
+    why: '一个错误的判决，撕裂了整个国家。它证明审判不只是处理过去，它还在制造未来：左拉写下《我控诉》，法国从此分成两个阵营。',
+    detail: '1894 年，犹太裔军官德雷福斯被控向德国出售军事情报，在反犹气氛中被判终身流放魔鬼岛。真正的间谍随后被发现，军方却掩盖证据。1899 年他获赦免，1906 年正式平反并复职。',
+    bookArg: '"the scandal shook French society to the core"（p63）。书中以此说明"正义是否伸张"类案件的政治后坐力。',
+    ring: false
+  },
+  {
+    id: 'thaw', no: '10', year: 1907, yl: '1907', era: '20 世纪',
+    zh: '哈里·肖枪杀斯坦福·怀特', en: 'The Thaw–White Case',
+    place: '纽约', charge: '谋杀',
+    defendant: '哈里·肖（富豪之子）', victim: '斯坦福·怀特（建筑师）',
+    verdict: '无罪（精神失常）· 送精神病院', vt: 'not',
+    types: ['tabloid', 'celebrity', 'whodunit'],
+    headline: 'THAW SHOOTS WHITE ON GARDEN ROOF',
+    why: '所有元素一次到齐：百万富翁、明星建筑师、美丽妻子、"屋顶花园"、香槟、悲剧。这是二十世纪"小报审判"的开机画面。',
+    detail: '1906 年 6 月 25 日夜，肖在麦迪逊广场花园屋顶剧场、音乐喜剧《Florodora》散场时，当着数百观众枪杀怀特。1907 年首次审判因陪审团僵持告终；1908 年第二次审判以精神失常为由裁定无罪，他被送入马特阿万精神病院。',
+    bookArg: '书中以较长篇幅处理肖案（ch6），指出它同时是名人审判、小报审判与谜案：真相从未完全确定。',
+    ring: false
+  },
+  {
+    id: 'arbuckle', no: '11', year: 1921, yl: '1921', era: '20 世纪',
+    zh: '胖子阿巴克尔案', en: 'The Arbuckle Trial',
+    place: '旧金山', charge: '过失致死 / 强奸',
+    defendant: '罗斯科·"胖子"阿巴克尔（默片巨星）', victim: '弗吉尼亚·拉普',
+    verdict: '无罪（三审后）· 事业已毁', vt: 'not',
+    types: ['celebrity', 'tabloid'],
+    headline: 'SILENT STAR ON TRIAL',
+    why: '这是名人的反面教材：法律判他无罪，报纸判他有罪。审判结束那天，他的职业生涯已经结束——有些判决从不写在判决书上。',
+    detail: '1921 年 9 月，默片喜剧明星阿巴克尔在旧金山酒店派对后，女演员拉普病重身亡。赫斯特系报纸以最耸动的措辞连载此案。两次审判因陪审团无法一致而流审，1922 年 4 月第三次审判无罪，陪审团罕见地发表公开道歉。',
+    bookArg: '书中把它列为"名人审判"（p86）：名人身份既是曝光的原因，也是定罪的催化剂。',
+    ring: false
+  },
+  {
+    id: 'sacco', no: '12', year: 1921, yl: '1921', era: '20 世纪',
+    zh: '萨科与万泽蒂', en: 'Sacco and Vanzetti',
+    place: '马萨诸塞 戴德姆', charge: '抢劫 · 谋杀',
+    defendant: '尼古拉·萨科 · 巴托洛梅奥·万泽蒂', victim: '两名保安',
+    verdict: '有罪 · 1927 电刑', vt: 'guilty',
+    types: ['justice', 'political'],
+    headline: 'SACCO AND VANZETTI GUILTY',
+    why: '证据薄弱，偏见明显，全世界都在抗议——判决依然执行。它成为"正义是否伸张"这一类案件的永久标准件。',
+    detail: '1920 年南布伦特里发生抢劫杀人案，两名意大利裔无政府主义者被捕。1921 年在戴德姆受审，被判有罪。此后六年全球声援不断，1927 年 8 月 23 日两人被电刑处死。',
+    bookArg: '"The evidence against the two men was weak, and many people found the trial itself biased and unfair."（p62）',
+    ring: false
+  },
+  {
+    id: 'leopold', no: '13', year: 1924, yl: '1924', era: '20 世纪',
+    zh: '利奥波德与洛布案', en: 'Leopold and Loeb',
+    place: '芝加哥', charge: '绑架 · 谋杀',
+    defendant: '内森·利奥波德 · 理查德·洛布', victim: '鲍比·弗兰克斯（14 岁）',
+    verdict: '有罪 · 终身监禁 + 99 年', vt: 'guilty',
+    types: ['tabloid', 'celebrity', 'worm'],
+    headline: 'BOBBY FRANKS KILLED FOR THRILL',
+    why: '两个富家天才少年，为了"验证自己能否完美犯罪"而杀人。案件把"优越阶层"与"绝对邪恶"放进同一个句子，报纸从此上瘾。',
+    detail: '1924 年 5 月，芝加哥两名十九、十八岁的富家青年绑架并杀害邻居男孩弗兰克斯，试图索要赎金以验证自己的"超人"理论。克拉伦斯·达罗为其辩护，以认罪换取免于死刑，两人被判终身监禁。',
+    bookArg: '书中提到两家人"给达罗开出一笔巨款"来救命（p160）——头条审判里的正义，是可以按小时计费的。',
+    ring: false
+  },
+  {
+    id: 'scopes', no: '14', year: 1925, yl: '1925', era: '20 世纪',
+    zh: '斯科普斯"猴子审判"', en: 'The Scopes "Monkey" Trial',
+    place: '田纳西 代顿', charge: '违反《巴特勒法》（讲授进化论）',
+    defendant: '约翰·斯科普斯（教师）', victim: '（州法）',
+    verdict: '有罪 · 罚款 100 美元', vt: 'guilty',
+    types: ['political', 'celebrity'],
+    headline: 'DARWIN ON TRIAL IN DAYTON',
+    why: '没有人真的在争"罚款一百美元"。这是一场关于现代性的辩论，法庭只是租给双方的剧场——书里所谓"教学剧场"最纯粹的一次演出。',
+    detail: '1925 年 7 月，代顿镇的中学教师斯科普斯因讲授进化论受审。布莱恩与达罗在庭上对决，全美通过广播收听。陪审团九分钟即裁定有罪，法官判罚一百美元。',
+    bookArg: '作为"教学剧场"的极端例证补入（参见 p3）。书中原话：审判是"didactic theater"，即兴演出的公民课。',
+    ring: true
+  },
+  {
+    id: 'scottsboro', no: '15', year: 1931, yl: '1931', era: '20 世纪',
+    zh: '斯科茨伯勒男孩案', en: 'The Scottsboro Boys',
+    place: '阿拉巴马 斯科茨伯勒', charge: '强奸',
+    defendant: '九名黑人少年', victim: '两名白人女性',
+    verdict: '八人死刑 → 反复推翻', vt: 'mixed',
+    types: ['justice', 'political'],
+    headline: 'NINE NEGROES SENTENCED TO DIE',
+    why: '它把"审判"最赤裸的功能暴露出来：在没有调查、没有准备的辩护里，法律只是把私刑换了个更体面的程序。',
+    detail: '1931 年，九名黑人在货运列车上与白人青年冲突后被捕，被控强奸两名白人女性。审判在暴民围城下进行，辩护律师开庭前几分钟才被指派。八人被判死刑，此后经多年上诉反复推翻，案件成为美国司法史上最长的诉讼之一。',
+    bookArg: '"The trial itself was short and slapdash... there was in fact no investigation."（p63）',
+    ring: false
+  },
+  {
+    id: 'hauptmann', no: '16', year: 1935, yl: '1935', era: '20 世纪',
+    zh: '豪普特曼案（林德伯格幼子绑架案）', en: 'The Hauptmann Trial',
+    place: '新泽西 弗莱明顿', charge: '绑架 · 谋杀',
+    defendant: '布鲁诺·豪普特曼（木匠）', victim: '查尔斯·林德伯格之子',
+    verdict: '有罪 · 电刑', vt: 'guilty',
+    types: ['celebrity', 'tabloid', 'whodunit'],
+    headline: 'HAUPTMANN GUILTY',
+    why: '死者是"美国英雄"林德伯格的孩子。整个国家在四年里替这个孩子揪心，审判于是变成了一场全民的哀悼仪式与复仇仪式。',
+    detail: '1932 年 3 月，林德伯格二十个月大的儿子在家中失踪，两个月后尸体被发现。1934 年，德国移民木匠豪普特曼因持有部分赎金被捕。1935 年审判被称为"世纪审判"，他被判死刑，1936 年 4 月执行。',
+    bookArg: '书中以豪普特曼说明"名人受害者"如何把一桩地方刑事案件，升级为全国性的头条（p86）。',
+    ring: false
+  },
+  {
+    id: 'freisler', no: '17', year: 1944, yl: '1944', era: '20 世纪',
+    zh: '人民法庭（1944 年 7 月 20 日案）', en: 'The People\u2019s Court',
+    place: '柏林', charge: '叛国 · 刺杀元首',
+    defendant: '数百名密谋者与嫌疑人', victim: '（第三帝国）',
+    verdict: '数千人死刑', vt: 'guilty',
+    types: ['political'],
+    headline: 'PLOTTERS TRIED IN BERLIN',
+    why: '当审判本身就是刑罚，程序就只剩表演功能。罗兰德·弗莱斯勒主持的法庭里，从来没有"无罪"这个选项。',
+    detail: '1944 年 7 月刺杀希特勒失败后，纳粹以"人民法庭"（Volksgerichtshof）大规模审判参与者。庭长弗莱斯勒以羞辱与咆哮取代审理，数千人被判处死刑。',
+    bookArg: '"There was never any hope of acquittal."（p34）书中用它说明极权政体为何仍需要"审判"——因为它必须让暴力看起来像判决。',
+    ring: false
+  },
+  {
+    id: 'rosenberg', no: '18', year: 1951, yl: '1951', era: '20 世纪',
+    zh: '罗森堡夫妇案', en: 'The Rosenberg Trial',
+    place: '纽约', charge: '间谍（原子弹机密）',
+    defendant: '朱利叶斯与埃塞尔·罗森堡', victim: '（国家安全）',
+    verdict: '有罪 · 1953 电刑', vt: 'guilty',
+    types: ['political', 'justice'],
+    headline: 'ROSENBERGS SENTENCED TO DEATH',
+    why: '冷战把"叛国"变成了日常词汇。审判的听众不是陪审团，而是莫斯科与整个欧洲——它是原子时代的政治剧场。',
+    detail: '1951 年，罗森堡夫妇被控向苏联传递原子弹情报，在冷战恐慌气氛中被判死刑。1953 年 6 月在辛辛监狱电刑处死，成为美国历史上唯一因间谍罪被处死的平民夫妇。',
+    bookArg: '作为冷战政治审判的例证补入（参见第三章）。此类案件的关键从来不是证据，而是恐惧的浓度。',
+    ring: true
+  },
+  {
+    id: 'manson', no: '19', year: 1970, yl: '1970', era: '20 世纪',
+    zh: '曼森案', en: 'The Manson Trial',
+    place: '洛杉矶', charge: '谋杀（七起）',
+    defendant: '查尔斯·曼森及"家族"成员', victim: '莎朗·塔特等七人',
+    verdict: '有罪 · 死刑（后改终身）', vt: 'guilty',
+    types: ['tabloid', 'celebrity', 'panic'],
+    headline: 'TATE MURDERS: GURU CHARGED',
+    why: '好莱坞、邪教、孕妇被杀、被告在法庭上剃光头。它标志着头条审判进入电视时代：审判本身开始像一档节目。',
+    detail: '1969 年 8 月，曼森指使"家族"成员在洛杉矶制造连环凶杀，死者包括导演波兰斯基的妻子莎朗·塔特。1970–71 年审判中，被告多次以怪异行为干扰庭审。1972 年死刑判决因加州废除死刑法而被改为终身监禁。',
+    bookArg: '作为六十年代"道德恐慌"与媒体奇观交汇的例证补入（参见 p4）。',
+    ring: true
+  },
+  {
+    id: 'vonbulow', no: '20', year: 1982, yl: '1982', era: '20 世纪',
+    zh: '冯·比洛案', en: 'The Von Bülow Trial',
+    place: '罗德岛 纽波特', charge: '谋杀未遂（注射胰岛素）',
+    defendant: '克劳斯·冯·比洛', victim: '妻子桑妮·冯·比洛',
+    verdict: '有罪 → 推翻 → 1985 无罪', vt: 'mixed',
+    types: ['whodunit', 'celebrity', 'tabloid'],
+    headline: 'VON BULOW GUILTY',
+    why: '一个仍在昏迷中的女人，一张昂贵的辩护账单，一场关于"到底有没有人下针"的纯粹谜案。它证明：当事实缺席，人格就成了证据。',
+    detail: '1980 年 12 月，富有的继承人桑妮被发现昏迷，此后一直未苏醒。1982 年，她的丈夫克劳斯被控注射胰岛素谋杀未遂。陪审团经过六天评议裁定有罪；1984 年判决被推翻，1985 年重审无罪。',
+    bookArg: '书中用它作为"谜案"的当代样本（ch8）："But was Claus really responsible?"——这个问题至今没有答案。',
+    ring: false
+  },
+  {
+    id: 'oj', no: '21', year: 1995, yl: '1995', era: '当代',
+    zh: '辛普森案', en: 'The People v. O. J. Simpson',
+    place: '洛杉矶', charge: '双重谋杀',
+    defendant: 'O. J. 辛普森', victim: '妮可·布朗 · 罗纳德·戈德曼',
+    verdict: '无罪', vt: 'not',
+    types: ['celebrity', 'tabloid', 'justice', 'whodunit'],
+    headline: 'SIMPSON NOT GUILTY',
+    why: '它同时是名人审判、小报审判、谜案与"正义是否伸张"——几乎把本书所有类型叠加在一个人身上。1995 年 10 月 3 日，全美国停下手上的事。',
+    detail: '1994 年 6 月，辛普森前妻妮可与其友人戈德曼在洛杉矶被刺死。追捕直播、长达数月的庭审、DNA 证据与"手套不合手"的戏剧性时刻，使案件成为电视时代最完整的媒体事件。1995 年 10 月 3 日，陪审团裁定无罪。',
+    bookArg: '全书以此开篇（p1–2）："Millions of people put their lives on hold." 一场审判让一个国家暂停，这正是"公共景观"的定义。',
+    ring: false
+  },
+  {
+    id: 'mcveigh', no: '22', year: 1997, yl: '1997', era: '当代',
+    zh: '麦克维案（俄克拉何马城爆炸）', en: 'The McVeigh Trial',
+    place: '丹佛（联邦法院）', charge: '恐怖袭击 · 大规模谋杀',
+    defendant: '蒂莫西·麦克维', victim: '168 人死亡（含 19 名儿童）',
+    verdict: '有罪 · 死刑（2001 执行）', vt: 'guilty',
+    types: ['political', 'tabloid'],
+    headline: 'MCVEIGH GUILTY',
+    why: '恐怖主义把政治审判推向极端：被告要的不是无罪，而是舞台。审判必须公开，因为公开本身就是国家的回应。',
+    detail: '1995 年 4 月 19 日，麦克维在俄克拉何马城联邦大楼外引爆卡车炸弹，168 人死亡。1997 年在丹佛受审，6 月被定罪，陪审团建议死刑。2001 年 6 月被执行注射死刑。',
+    bookArg: '"The trial of Timothy McVeigh, in 1996, is a good example."（p35）书中把恐怖主义审判视为政治审判的当代形态。',
+    ring: false
+  },
+  {
+    id: 'guantanamo', no: '23', year: 2002, yl: '2002–', era: '当代',
+    zh: '关塔那摩：没有审判的审判', en: 'Guantánamo: The Anti-Trial',
+    place: '古巴 关塔那摩湾', charge: '（未经起诉）',
+    defendant: '数百名被拘留者', victim: '（反恐战争）',
+    verdict: '无限期拘押 · 多数未经审判', vt: 'none',
+    types: ['political'],
+    headline: 'NO TRIAL AT ALL',
+    why: '本书最重要的反例：取消审判，也是一种讯息。它说明审判的存在从来不是理所当然的——它是一项被政治随时可以收回的承诺。',
+    detail: '2002 年起，美国在关塔那摩湾设立拘押营，将大批"敌方战斗员"无限期关押，多数人从未获得正式审判。军事委员会程序此后历经最高法院多次审查。',
+    bookArg: '"when the government chooses to avoid trial... it is also sending a kind of message."（p32）',
+    ring: false
+  }
+];
+
+</script>
+<script>
+/* =========================================================
+   THE BIG TRIAL — 交互层
+   ========================================================= */
+(function(){
+  'use strict';
+  var $ = function(s,c){ return (c||document).querySelector(s); };
+  var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+  var CASES = window.CASES, TYPES = window.TYPES;
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function typeOf(k){ for(var i=0;i<TYPES.length;i++){ if(TYPES[i].k===k) return TYPES[i]; } return null; }
+  function caseById(id){ for(var i=0;i<CASES.length;i++){ if(CASES[i].id===id) return CASES[i]; } return null; }
+
+  /* ---------------- 电讯条 ---------------- */
+  (function ticker(){
+    var t = $('#tickerTrack'); if(!t) return;
+    var items = CASES.map(function(c){
+      return '<b><i>'+c.yl+'</i>'+esc(c.headline)+'</b>';
+    }).join('');
+    t.innerHTML = items + items;   // 双份以无缝滚动
+  })();
+
+  /* ---------------- 顶栏 ---------------- */
+  (function nav(){
+    var bar = $('#topbar'), prog = $('#navProgress');
+    function onScroll(){
+      var y = window.pageYOffset || document.documentElement.scrollTop;
+      if(y > 260) bar.classList.add('on'); else bar.classList.remove('on');
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      prog.style.width = (h>0 ? Math.min(100, y/h*100) : 0) + '%';
+    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+  })();
+
+  /* ---------------- 入场 ---------------- */
+  (function reveal(){
+    var els = $$('.reveal');
+    if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in');}); return; }
+    var io = new IntersectionObserver(function(ents){
+      ents.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){ io.observe(e); });
+  })();
+
+  /* 数字 */
+  (function figures(){
+    var n = $('#figCases'); if(n) n.textContent = CASES.length;
+    var t = $('#figTypes'); if(t) t.textContent = TYPES.length;
+  })();
+
+  /* ---------------- 八种剧本 ---------------- */
+  (function types(){
+    var box = $('#typeList'); if(!box) return;
+    box.innerHTML = TYPES.map(function(t){
+      return '<div class="type-row" data-k="'+t.k+'" tabindex="0" role="button" aria-expanded="false">'+
+        '<div class="type-no">'+t.no+'</div>'+
+        '<div class="type-name">'+t.zh+'<span>'+t.en+'</span></div>'+
+        '<p class="type-def">'+t.def+'<span class="cite">'+t.cite+' · p'+t.page+'</span></p>'+
+        '<div class="type-extra"><q>'+t.quote+'</q><p>'+t.quoteZh+'</p></div>'+
+      '</div>';
+    }).join('');
+
+    function toggle(row){
+      var open = row.classList.contains('open');
+      $$('.type-row', box).forEach(function(r){ r.classList.remove('open'); r.setAttribute('aria-expanded','false'); });
+      if(!open){ row.classList.add('open'); row.setAttribute('aria-expanded','true'); }
+    }
+    box.addEventListener('click', function(e){
+      var row = e.target.closest('.type-row'); if(row) toggle(row);
+    });
+    box.addEventListener('keydown', function(e){
+      if(e.key==='Enter' || e.key===' '){
+        var row = e.target.closest('.type-row');
+        if(row){ e.preventDefault(); toggle(row); }
+      }
+    });
+  })();
+
+  /* ---------------- 案卷 ---------------- */
+  var D = { type:'all', q:'' };
+
+  (function docket(){
+    var chips = $('#typeChips'), grid = $('#docketGrid'), cnt = $('#dcount'), search = $('#dsearch');
+    if(!grid) return;
+
+    chips.innerHTML = TYPES.map(function(t){
+      return '<button class="chip" data-t="'+t.k+'">'+t.zh+'</button>';
+    }).join('');
+
+    function match(c){
+      if(D.type!=='all' && c.types.indexOf(D.type)<0) return false;
+      if(D.q){
+        var hay = [c.zh,c.en,c.place,c.charge,c.defendant,c.victim,c.headline,c.why,c.types.map(function(k){var t=typeOf(k);return t?t.zh:'';}).join(' ')].join(' ').toLowerCase();
+        if(hay.indexOf(D.q.toLowerCase())<0) return false;
+      }
+      return true;
+    }
+
+    function card(c){
+      var tags = c.types.map(function(k){ var t=typeOf(k); return t?'<span class="ttag">'+t.zh+'</span>':''; }).join('');
+      return '<article class="case-card'+(c.ring?' ring':'')+'" data-id="'+c.id+'" tabindex="0" role="button">'+
+        '<div class="cc-top"><span class="cc-no">EXHIBIT '+c.no+'</span><span class="cc-year">'+c.yl+'</span></div>'+
+        '<h3 class="cc-head">'+esc(c.headline)+'</h3>'+
+        '<p class="cc-name">'+c.zh+'</p>'+
+        '<p class="cc-en">'+esc(c.en)+'</p>'+
+        '<p class="cc-why">'+c.why+'</p>'+
+        '<div class="cc-foot">'+tags+'</div>'+
+      '</article>';
+    }
+
+    function render(){
+      var list = CASES.filter(match);
+      grid.innerHTML = list.length ? list.map(card).join('') :
+        '<div class="empty">没有符合条件的案卷。试试清除筛选，或换一个词。</div>';
+      if(cnt) cnt.textContent = list.length + ' / ' + CASES.length + ' 份案卷';
+    }
+
+    document.addEventListener('click', function(e){
+      var ch = e.target.closest('.chip'); if(!ch) return;
+      $$('.chip').forEach(function(x){ x.classList.remove('on'); });
+      ch.classList.add('on');
+      D.type = ch.dataset.t; render();
+    });
+    if(search){
+      search.addEventListener('input', function(){ D.q = search.value.trim(); render(); });
+    }
+    grid.addEventListener('click', function(e){
+      var c = e.target.closest('.case-card'); if(c) openDrawer(c.dataset.id);
+    });
+    grid.addEventListener('keydown', function(e){
+      if(e.key==='Enter' || e.key===' '){
+        var c = e.target.closest('.case-card');
+        if(c){ e.preventDefault(); openDrawer(c.dataset.id); }
+      }
+    });
+    render();
+  })();
+
+  /* ---------------- 抽屉 ---------------- */
+  var mask = document.createElement('div');
+  mask.className = 'mask'; mask.id = 'mask';
+  var drawer = document.createElement('aside');
+  drawer.className = 'drawer'; drawer.id = 'drawer';
+  drawer.setAttribute('role','dialog');
+  drawer.setAttribute('aria-modal','true');
+  drawer.setAttribute('aria-label','案卷详情');
+  drawer.innerHTML =
+    '<div class="dr-head">'+
+      '<button class="dr-close" aria-label="关闭">×</button>'+
+      '<div class="dr-kicker" id="drKicker"></div>'+
+      '<h3 class="dr-title" id="drTitle"></h3>'+
+      '<p class="dr-en" id="drEn"></p>'+
+      '<div class="dr-meta" id="drMeta"></div>'+
+    '</div>'+
+    '<div class="dr-body" id="drBody"></div>';
+  document.body.appendChild(mask);
+  document.body.appendChild(drawer);
+
+  function stampClass(vt){ return vt==='not'?'not':(vt==='mixed'?'mixed':(vt==='none'?'none':'')); }
+
+  function openDrawer(id){
+    var c = caseById(id); if(!c) return;
+    $('#drKicker').textContent = 'EXHIBIT ' + c.no + ' · ' + c.yl + ' · ' + c.place;
+    $('#drTitle').textContent = c.zh;
+    $('#drEn').textContent = c.en;
+    $('#drMeta').innerHTML =
+      c.types.map(function(k){ var t=typeOf(k); return t?'<span>'+t.zh+'</span>':''; }).join('') +
+      (c.ring ? '<span style="border-color:var(--faint)">补充例证</span>' : '');
+
+    var related = CASES.filter(function(x){
+      return x.id!==c.id && x.types.some(function(k){ return c.types.indexOf(k)>-1; });
+    }).slice(0,3).map(function(x){
+      return '<button class="chip" data-jump="'+x.id+'">'+x.yl+' '+x.zh+'</button>';
+    }).join('');
+
+    $('#drBody').innerHTML =
+      '<div class="dr-sec"><div class="vstamp '+stampClass(c.vt)+'">'+c.verdict+'</div></div>'+
+      '<div class="dr-sec"><h5>案情 · The Case</h5><p>'+c.detail+'</p></div>'+
+      '<div class="dr-sec"><h5>它为什么上头条 · Why It Made Headlines</h5><p>'+c.why+'</p></div>'+
+      '<div class="dr-sec"><h5>弗里德曼的用法 · In the Book</h5>'+
+        '<div class="dr-quote"><q>'+(c.bookArg.indexOf('"')===0?c.bookArg:c.bookArg)+'</q></div>'+
+      '</div>'+
+      '<div class="dr-sec"><h5>基本信息 · Docket</h5>'+
+        '<dl class="dr-kv">'+
+          '<dt>被告</dt><dd>'+c.defendant+'</dd>'+
+          '<dt>受害者</dt><dd>'+c.victim+'</dd>'+
+          '<dt>罪名</dt><dd>'+c.charge+'</dd>'+
+          '<dt>地点</dt><dd>'+c.place+'</dd>'+
+          '<dt>时间</dt><dd>'+c.yl+'</dd>'+
+        '</dl>'+
+      '</div>'+
+      (related ? '<div class="dr-sec"><h5>同类案卷 · Same Script</h5><div class="dr-tags">'+related+'</div></div>' : '');
+
+    mask.classList.add('on');
+    drawer.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    drawer.scrollTop = 0;
+    $('#drBody').scrollTop = 0;
+  }
+  function closeDrawer(){
+    mask.classList.remove('on');
+    drawer.classList.remove('on');
+    document.body.style.overflow = '';
+  }
+  mask.addEventListener('click', closeDrawer);
+  drawer.addEventListener('click', function(e){
+    if(e.target.closest('.dr-close')) return closeDrawer();
+    var j = e.target.closest('[data-jump]');
+    if(j) openDrawer(j.dataset.jump);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape') closeDrawer();
+  });
+
+  /* ---------------- 法庭解剖 ---------------- */
+  (function court(){
+    var panel = $('#courtPanel'), svg = $('.court-svg');
+    if(!panel || !svg) return;
+
+    var SPOTS = [
+      { k:'judge', no:'01', zh:'法官席', en:'The Bench',
+        body:'他坐在全场唯一的高处，俯视证人、被告与陪审团。这是空间上的权力，也是叙事上的权力：由他决定什么能进记录、什么必须被忽略。',
+        q:'Judges, to be sure, are not immune to social pressure; they share the views and prejudices of their fellow citizens.',
+        qzh:'法官当然不能免疫于社会压力；他们与同城公民共享同样的观点与偏见。（p35）' },
+      { k:'jury', no:'02', zh:'陪审席', en:'The Jury Box',
+        body:'十二个普通人，被临时授予判断他人的权力。他们的"不懂法"被视为美德：陪审团代表的不是专业，而是社区。也正因为他们代表社区，偏见才会随他们一起进入评议室。',
+        q:'Twelve ordinary people, given for a moment the power to judge a fellow human being.',
+        qzh:'十二个普通人，短暂地获得了审判同类的权力。（编译自第二章）' },
+      { k:'witness', no:'03', zh:'证人席', en:'The Witness Stand',
+        body:'全场唯一必须"表演真相"的位置。交叉询问是这出戏的高潮——它检验的不是记忆的准确性，而是叙述的可信度：谁在发抖，谁在回避，谁的故事更像真的。',
+        q:'Witnesses are spun and shaped through evidence, testimony, and cross-examination.',
+        qzh:'证人经由证据、证词与交叉询问被编织、被塑形。（p13）' },
+      { k:'defense', no:'04', zh:'被告与律师席', en:'The Defense Table',
+        body:'全场唯一不动的人。所有目光都落在这个座位上，而他要在这张桌子后面，把自己演成一个"可能无辜的人"。律师的名气、收费与策略，往往比事实更能决定这张桌子的命运。',
+        q:'A solitary individual was in the dock, but the message could be larger and broader.',
+        qzh:'被告席上只坐着一个人，但讯息可以更大、更宽。（p166）' },
+      { k:'press', no:'05', zh:'记者席', en:'Press Row',
+        body:'真正决定这场演出规模的观众，不在场内。第十二章的论断：审判的故事，也是媒体的故事；而在某种意义上，媒体不只是报道审判，它生产审判。',
+        q:'The media propagate these trials. In some sense today, they create them.',
+        qzh:'媒体传播这些审判。在今天某种意义上，它们创造了审判。（p137）' },
+      { k:'gallery', no:'06', zh:'旁听席', en:'The Gallery',
+        body:'公开审判的承诺：正义不仅要被实现，还要被看见。第二章的标题本身就是一句政治宣言——"向公众开放"。当旁听席被清空，审判就退化成了行政程序。',
+        q:'Open to the Public — the trial as a show staged for an audience.',
+        qzh:'向公众开放——审判作为一场为观众排演的戏。（第二章标题）' }
+    ];
+
+    function pick(k){
+      var s = null;
+      SPOTS.forEach(function(x){ if(x.k===k) s=x; });
+      if(!s) return;
+      panel.innerHTML =
+        '<div class="cp-no">POSITION '+s.no+' / 06</div>'+
+        '<h3>'+s.zh+'</h3>'+
+        '<div class="cp-en">'+s.en+'</div>'+
+        '<p>'+s.body+'</p>'+
+        '<q>'+s.q+'</q>'+
+        '<p style="font-size:13px;color:var(--muted);margin-top:8px">'+s.qzh+'</p>'+
+        '<div class="cp-nav">'+SPOTS.map(function(x){
+          return '<button data-p="'+x.k+'" class="'+(x.k===k?'on':'')+'">'+x.zh+'</button>';
+        }).join('')+'</div>';
+      $$('.spot', svg).forEach(function(g){ g.classList.toggle('on', g.dataset.k===k); });
+    }
+
+    svg.addEventListener('click', function(e){
+      var g = e.target.closest('.spot'); if(g) pick(g.dataset.k);
+    });
+    svg.addEventListener('keydown', function(e){
+      var g = e.target.closest('.spot');
+      if(g && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); pick(g.dataset.k); }
+    });
+    panel.addEventListener('click', function(e){
+      var b = e.target.closest('[data-p]'); if(b) pick(b.dataset.p);
+    });
+    pick('defense');
+  })();
+
+  /* ---------------- 你来判 ---------------- */
+  (function verdict(){
+    var body = $('#vBody'), title = $('#vTitle'), tally = $('#vTally');
+    if(!body) return;
+
+    var V = [
+      { id:'vonbulow', actual:'guilty',
+        p:'一个男人，妻子昏迷不醒、再未醒来。继子女在他家中发现了他不为人知的财务状况，一名女佣说看到过药瓶。他冷静、傲慢、精于计算——一个完美的嫌疑人。',
+        d:'没有任何人看见他下针。医学证据互相矛盾，专家各说各话。检方的动机论证建立在"他很可能是那种人"之上。如果人格可以定罪，还要证据做什么？',
+        note:'1982 年陪审团裁定有罪；1984 年判决被推翻；1985 年重审无罪。弗里德曼用它说明：当事实缺席，审判就变成对人格的审判。' },
+      { id:'borden', actual:'not',
+        p:'父亲与继母在上午被斧头砍死，各中十九下与十下。屋里只有她一个人。她没能给出可信的时间线，还试图买过一把新斧头。体面不等于无辜。',
+        d:'没有血迹、没有凶器上的指纹、没有目击者。盛夏的阁楼里，一件与她身材不符的证物出现过又消失。陪审团里有十二个和她一样的马萨诸塞人——他们太清楚，杀父母的念头人人都有，但真的动手的极少。',
+        note:'1893 年，陪审团一致裁定无罪。至今没有人被定罪。书中的判断：这类案件的悬念不在"谁干的"，而在"我们身边的人可能是谁"。' },
+      { id:'sacco', actual:'guilty',
+        p:'两名意大利裔无政府主义者，被控抢劫杀人。他们带着枪，说了谎，属于一个不受欢迎的族群。在那个年代，这些几乎就够了。',
+        d:'目击证词前后矛盾，辩方律师几乎没有准备，主审法官在庭上明显偏袒控方。全世界都知道这不公平——但陪审团只用了几个小时。',
+        note:'1921 年有罪，1927 年电刑处死。弗里德曼的原话是：证据薄弱，很多人认为审判本身就有偏见。' },
+      { id:'oj', actual:'not',
+        p:'他有家暴史，她多次报警。案发夜的血迹、车上的血、手套上的纤维，都指向他。他还在高速公路上逃跑过。',
+        d:'采集证据的警察在录音里说过那个词。血样在常温下放置、证据链的每个环节都可疑。手套在法庭上戴不进去。如果警察会撒谎，物证就只是他们讲的故事。',
+        note:'1995 年无罪。它是书里唯一同时属于四类的案件：名人、小报、谜案、以及"正义是否伸张"。' },
+      { id:'dreyfus', actual:'guilty',
+        p:'一名军官被控向敌国出售情报。他所在的军队正处于反犹情绪的高峰，而他是犹太人。军事法庭一致认定有罪。',
+        d:'没有一个人看过完整的证据；所谓"秘密档案"从未向辩方出示。几年后，真正的间谍被找到，军方却选择掩盖。如果国家宁愿错到底，那它审的就不是这个人。',
+        note:'1894 年有罪，1906 年正式平反。它不是"错判"那么简单：它把一个国家撕成了两半。' }
+    ];
+
+    var idx = 0, answers = [];
+
+    function renderAll(){
+      body.innerHTML = V.map(function(v, i){
+        var c = caseById(v.id);
+        return '<div class="vcase'+(i===0?' on':'')+'" data-i="'+i+'">'+
+          '<div class="vc-top"><h4>'+c.zh+'</h4><span>'+c.yl+' · '+c.place+' · '+c.charge+'</span></div>'+
+          '<div class="vsides">'+
+            '<div class="vside p"><b>控方的故事</b>'+v.p+'</div>'+
+            '<div class="vside d"><b>辩方的故事</b>'+v.d+'</div>'+
+          '</div>'+
+          '<div class="vbtns">'+
+            '<button class="vbtn g" data-v="guilty" data-i="'+i+'">有罪</button>'+
+            '<button class="vbtn n" data-v="not" data-i="'+i+'">无罪</button>'+
+          '</div>'+
+          '<div class="vreveal" id="vr'+i+'"></div>'+
+          '<div class="vnext" id="vn'+i+'"><button class="vbtn" data-next="'+(i+1)+'">下一宗 →</button></div>'+
+        '</div>';
+      }).join('');
+      updateTally();
+    }
+
+    function updateTally(){
+      var agree = answers.filter(function(a){ return a.agree; }).length;
+      var total = answers.length;
+      var txt = '已判 <b>'+total+'</b> / 5 宗';
+      if(total){ txt += ' · 与陪审团一致 <b>'+agree+'</b> 宗 · 不一致 <b>'+(total-agree)+'</b> 宗'; }
+      if(total===5){
+        txt += agree>=4 ? ' · 你相信程序' : (agree<=1 ? ' · 你相信自己的眼睛' : ' · 你在两者之间');
+      }
+      if(tally) tally.innerHTML = txt;
+    }
+
+    body.addEventListener('click', function(e){
+      var b = e.target.closest('[data-v]');
+      if(b){
+        var i = +b.dataset.i, choice = b.dataset.v;
+        var c = caseById(V[i].id);
+        var agree = (choice === V[i].actual);
+        answers[i] = { choice:choice, agree:agree };
+        var rev = $('#vr'+i);
+        rev.innerHTML =
+          '<div class="vr-row"><span class="vstamp '+stampClass(c.vt)+'">'+c.verdict+'</span>'+
+          '<span class="match">你的选择：<b>'+(choice==='guilty'?'有罪':'无罪')+'</b> · '+
+          (agree?'<b style="color:var(--red)">与陪审团一致</b>':'与陪审团<b>相反</b>')+'</span></div>'+
+          '<p>'+V[i].note+'</p>'+
+          (c.bookArg ? '<q>'+c.bookArg+'</q>' : '');
+        rev.classList.add('on');
+        $('#vn'+i).classList.add('on');
+        $$('[data-v]', body.querySelector('.vcase[data-i="'+i+'"]')).forEach(function(x){ x.disabled = true; x.style.opacity=.45; });
+        updateTally();
+      }
+      var n = e.target.closest('[data-next]');
+      if(n){
+        var to = +n.dataset.next;
+        if(to>=V.length){ finish(); return; }
+        idx = to;
+        $$('.vcase', body).forEach(function(v,k){ v.classList.toggle('on', k===idx); });
+        if(title) title.textContent = '案卷 0'+(idx+1)+' / 05';
+        body.scrollIntoView({block:'center', behavior:'smooth'});
+        updateTally();
+      }
+    });
+
+    function finish(){
+      var agree = answers.filter(function(a){ return a && a.agree; }).length;
+      if(title) title.textContent = '五宗案卷 · 你的判决记录';
+      body.innerHTML =
+        '<div class="vcase on">'+
+          '<div class="vc-top"><h4>你与陪审团一致 '+agree+' 次</h4><span>一致不等于正确，不一致也不等于错误</span></div>'+
+          '<p style="font-size:15px;line-height:1.95">弗里德曼在书里从不宣布谁对谁错。他关心的是另一件事：为什么同样的证据，不同的人会看到不同的故事；为什么有些判决在宣判那天就结束了，有些却永远不会结束。</p>'+
+          '<p style="font-size:15px;line-height:1.95">你在上面做的每一次选择，用的都不是证据，而是<strong>直觉与对人的判断</strong>——这正是陪审团制度的赌注：它假设十二个陌生人的常识，比一个专家的专业更可靠。而这本书想说，这个赌注有时赢得漂亮，有时输得很难看。</p>'+
+          '<div class="vbtns" style="margin-top:20px"><button class="vbtn" id="vReset">重新判一次</button></div>'+
+        '</div>';
+      updateTally();
+      var r = $('#vReset');
+      if(r) r.addEventListener('click', function(){
+        answers = []; idx = 0; renderAll();
+        if(title) title.textContent = '案卷 01 / 05';
+        body.scrollIntoView({block:'center', behavior:'smooth'});
+      });
+    }
+
+    renderAll();
+  })();
+
+  /* ---------------- 媒介时代 ---------------- */
+  (function media(){
+    var track = $('#mediaTrack'), panel = $('#mediaPanel'), meter = $('#mediaMeter');
+    if(!track) return;
+
+    var E = [
+      { y:'1690s', name:'小册子 · 布道', vis:8,
+        title:'罪案可以有名，但传不远',
+        body:'在报纸出现之前，罪案靠小册子（broadsides）、布道词与口耳相传流通。一桩血案可以在本县轰动一整年，却传不出三百英里。审判是公开的，但"公众"只是镇上那几百人。',
+        caseId:'salem', note:'塞勒姆的审判在 1692 年震动整个马萨诸塞，但它要等到两百年后，才成为全美国都知道的故事。' },
+      { y:'1830s', name:'便士报', vis:26,
+        title:'罪行第一次成为商品',
+        body:'一便士一份的报纸把读者从绅士扩大到工人。发行量意味着必须每天都有耸动的东西——谋杀、通奸、绞刑。编辑发现：审判是最便宜的连续剧，因为它自带悬念、人物和结局。',
+        caseId:'borden', note:'十九世纪末，博登案让全美记者涌进福尔里弗小镇；报纸第一次为了一桩地方凶案派出常驻记者。' },
+      { y:'1840s', name:'电报与通稿', vis:38,
+        title:'新闻第一次比人跑得快',
+        body:'电报让消息脱离了马车与轮船。地方案件可以在几小时内变成全国事件，而通稿社让同一段叙述同时出现在几百家报纸上——舆论第一次有了"统一版本"。',
+        caseId:'guiteau', note:'1881 年加菲尔德遇刺，消息沿电线传遍全国；凶手的诗句第二天就出现在各地头版。' },
+      { y:'1880s', name:'摄影与插图', vis:52,
+        title:'读者第一次"看见"被告的脸',
+        body:'半调印刷让照片可以上报纸。面孔成为新闻的一部分：一个眼神、一副眼镜、一种体面的表情，都能被读成罪证或无辜的证明。审判从此不只关于事实，也关于长相。',
+        caseId:'thaw', note:'哈里·肖案里，报纸反复刊登被告与死者的照片——以及那位美丽妻子的照片。' },
+      { y:'1930s', name:'广播', vis:66,
+        title:'审判进入客厅',
+        body:'广播把庭审的节奏带进千家万户。声音有它自己的说服力：颤抖的呼吸、停顿、律师的腔调。审判从"读到的故事"变成"听到的现场"。',
+        caseId:'hauptmann', note:'1935 年豪普特曼案，记者与广播把新泽西小镇变成了全国的中心；审判结束，全世界都听见了判决。' },
+      { y:'1950s', name:'电视', vis:82,
+        title:'画面取代文字',
+        body:'电视让审判有了表情与剪辑。旁听席上多了摄像机，法庭开始为镜头调整节奏：休庭、走向门口、家属的反应——这些都成了叙事的一部分。名人不再需要作品，只需要一次出庭。',
+        caseId:'manson', note:'曼森案里，被告在庭上剃头、咆哮，这些画面比任何证词都更持久。' },
+      { y:'1990s', name:'24 小时有线 · 网络', vis:100,
+        title:'没有休庭的审判',
+        body:'直播频道需要填满二十四小时，于是庭审的每一个停顿都被评论、被推测、被做成图表。等到社交媒体出现，每个人都成了陪审员——在判决之前就已经投票。',
+        caseId:'oj', note:'1995 年 10 月 3 日，全美停摆。这是媒介史上第一次，一场判决的宣读成为全国同步的事件。' }
+    ];
+
+    track.innerHTML = E.map(function(e,i){
+      return '<button class="epoch'+(i===0?' on':'')+'" data-e="'+i+'">'+
+        '<span class="e-dot"></span>'+
+        '<span class="e-year">'+e.y+'</span>'+
+        '<span class="e-name">'+e.name+'</span>'+
+      '</button>';
+    }).join('');
+
+    function pick(i){
+      var e = E[i], c = caseById(e.caseId);
+      $$('.epoch', track).forEach(function(b,k){ b.classList.toggle('on', k===i); });
+      if(meter) meter.style.width = e.vis + '%';
+      panel.innerHTML =
+        '<div class="mp-text">'+
+          '<div class="mp-y">'+e.y+' · '+e.name+'</div>'+
+          '<h3>'+e.title+'</h3>'+
+          '<p>'+e.body+'</p>'+
+          '<p style="font-size:12.5px;color:var(--faint);font-family:var(--sans);letter-spacing:.06em">审判的可见度 · '+e.vis+' / 100</p>'+
+        '</div>'+
+        '<div class="mp-case">'+
+          '<div class="mpc-k">此时代的头条样本</div>'+
+          '<div class="mpc-t">'+esc(c.headline)+'</div>'+
+          '<p class="mpc-d">'+e.note+'</p>'+
+          '<button data-open="'+c.id+'">打开这份案卷 →</button>'+
+        '</div>';
+    }
+    track.addEventListener('click', function(ev){
+      var b = ev.target.closest('.epoch'); if(b) pick(+b.dataset.e);
+    });
+    panel.addEventListener('click', function(ev){
+      var b = ev.target.closest('[data-open]'); if(b) openDrawer(b.dataset.open);
+    });
+    pick(0);
+  })();
+
+  /* ---------------- 头版生成器 ---------------- */
+  (function forge(){
+    var btn = $('#genBtn'), out = $('#forgeOut');
+    if(!btn) return;
+
+    var DEF = {
+      celebrity:{ zh:'名人', headline:function(c){ return c==='sex'?'STAR\'S NIGHT OF SCANDAL':(c==='murder'?'CELEBRITY CHARGED WITH MURDER':'FAMOUS NAME IN THE DOCK'); }, tag:'celebrity' },
+      wealth:{ zh:'富豪', headline:function(){ return 'HEIRESS\'S HUSBAND ACCUSED'; }, tag:'celebrity' },
+      politician:{ zh:'国会议员', headline:function(){ return 'CONGRESSMAN INDICTED'; }, tag:'corruption' },
+      outsider:{ zh:'外来者', headline:function(){ return 'FOREIGNER HELD FOR QUESTIONING'; }, tag:'justice' },
+      nobody:{ zh:'无名者', headline:function(){ return 'ORDINARY MAN, EXTRAORDINARY CRIME'; }, tag:'tabloid' },
+      youth:{ zh:'少年', headline:function(){ return 'BOYS CHARGED IN SENSATIONAL CASE'; }, tag:'tabloid' },
+      terrorist:{ zh:'政治暴力者', headline:function(){ return 'BOMB PLOT: SUSPECT SEIZED'; }, tag:'political' }
+    };
+    var CRIME = {
+      murder:{ zh:'谋杀', kind:'暴力' }, sex:{ zh:'性丑闻', kind:'风化' },
+      spy:{ zh:'间谍', kind:'叛国' }, fraud:{ zh:'诈骗', kind:'白领' }, kidnap:{ zh:'绑架', kind:'暴力' }
+    };
+    var ERA = {
+      '1750':{ zh:'1750', media:'小册子与布道', vis:6, offset:16 },
+      '1850':{ zh:'1850', media:'便士报', vis:28, offset:16 },
+      '1900':{ zh:'1900', media:'黄色报纸', vis:46, offset:16 },
+      '1935':{ zh:'1935', media:'广播与照片', vis:66, offset:16 },
+      '1975':{ zh:'1975', media:'电视', vis:80, offset:16 },
+      '1995':{ zh:'1995', media:'有线电视', vis:96, offset:16 },
+      '2015':{ zh:'2015', media:'社交网络', vis:100, offset:16 }
+    };
+
+    function nearest(tags, era){
+      var best = null, bestScore = -1;
+      CASES.forEach(function(c){
+        var s = 0;
+        c.types.forEach(function(k){ if(tags.indexOf(k)>-1) s += 3; });
+        if(String(c.year).length && era){
+          var d = Math.abs(c.year - parseInt(era,10));
+          if(d < 30) s += 2; else if(d < 80) s += 1;
+        }
+        if(c.ring) s -= 1;
+        if(s > bestScore){ bestScore = s; best = c; }
+      });
+      return best;
+    }
+
+    function build(){
+      var d = $('#fDef').value, cr = $('#fCrime').value, er = $('#fEra').value;
+      var E = ERA[er], D2 = DEF[d], C = CRIME[cr];
+      var tags = [D2.tag];
+
+      if(cr==='spy') tags.push('political');
+      if(cr==='sex') tags.push('tabloid');
+      if(cr==='fraud' && d==='politician') tags.push('corruption');
+      if(d==='outsider') tags.push('justice');
+
+      var head = D2.headline(cr);
+      var reasons = [];
+      var vis = E.vis;
+
+      if(d==='celebrity') reasons.push('名人身份让案件自带读者——书里称之为"名人溢价"（p86）');
+      if(d==='wealth') reasons.push('财富意味着最好的律师，也意味着读者最爱看的落差（p160）');
+      if(d==='politician') reasons.push('高位者的罪属于"腐败与欺诈"，审判同时是政治事件（p53）');
+      if(d==='outsider') reasons.push('外来者的身份会把审判推向"正义是否伸张"的质问（p62）');
+      if(d==='nobody') reasons.push('无名者要上头条，罪行必须极端——而且受害者的身份要足够"不该"（p113）');
+      if(d==='terrorist') reasons.push('政治暴力让审判成为国家的公开回应（p35）');
+      if(cr==='sex') reasons.push('风化案天然属于小报：细节比结论更值钱（ch6）');
+      if(cr==='spy') reasons.push('叛国案的关键从来不是证据，而是恐惧的浓度（ch3）');
+
+      if(vis < 20){
+        reasons.unshift('<b>它大概不会成为头条。</b>在'+E.media+'的时代，案件传不出三百英里，没有"头条"可上（p137）。它会被记住，但只会被本县记住。');
+        head = head.replace(/^/, '');
+      } else if(vis < 55){
+        reasons.unshift('在'+E.media+'的时代，它有可能登上头版——但需要一桩额外的丑闻、一个额外的名字，或一次额外的巧合。');
+      } else {
+        reasons.unshift('在'+E.media+'的时代，它几乎必然成为头条：媒介需要这样的故事来填满版面与时段（p137）。');
+      }
+
+      var n = nearest(tags, er);
+      var verdict = vis>=70 ? '头条审判 · 成立' : (vis>=35 ? '区域性轰动 · 勉强成立' : '地方新闻 · 不成立');
+
+      out.innerHTML =
+        '<div class="fo-paper">'+
+          '<div class="fo-dateline"><span>THE DAILY RECORD</span><span>'+E.zh+'</span></div>'+
+          '<h3 class="fo-head">'+head+'</h3>'+
+          '<p class="fo-sub">'+D2.zh+'被控'+C.zh+'。'+(vis>=70?'全城屏息，法庭外彻夜排队。':(vis>=35?'本报记者已抵达现场。':'据本县治安官通报。'))+'</p>'+
+          '<div class="fo-meta"><span>'+E.media+'</span><span>'+verdict+'</span><span>可见度 '+vis+'/100</span></div>'+
+          '<div class="fo-analysis">'+reasons.map(function(r){ return '<p style="margin:0 0 8px">— '+r+'</p>'; }).join('')+
+            '<p style="margin:12px 0 0;color:var(--muted)">最接近的真实案卷：<b style="color:var(--ink)">'+n.yl+' '+n.zh+'</b>　'+
+            '<button class="chip" data-open="'+n.id+'" style="margin-left:6px">查看 →</button></p>'+
+          '</div>'+
+        '</div>';
+    }
+
+    btn.addEventListener('click', build);
+    out.addEventListener('click', function(e){
+      var b = e.target.closest('[data-open]'); if(b) openDrawer(b.dataset.open);
+    });
+    build();
+  })();
+
+})();
+
+</script>
+</body>
+</html>
