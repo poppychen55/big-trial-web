@@ -6,7 +6,7 @@
 
 ## 访问
 
-GitHub Pages 地址：`https://poppychen55.github.io/big-trial-web/`  
+[big-trial web](https://poppychen55.github.io/big-trial-web/)
 
 
 ## 网站内容
