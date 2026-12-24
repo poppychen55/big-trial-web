@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4eedf">
+<title>一粒黄豆的旅行｜探索世界</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">🫘</span><span><b>一粒黄豆的旅行</b><small>从田野到餐桌 · 一场食物史探索</small></span></a>
+    <div class="top-actions"><span class="save-state"><i></i> 进度自动保存在本机</span><button class="ghost-btn" id="resetBtn">重新开始 ↻</button></div>
+  </header>
+  <main class="layout">
+    <section class="game-column">
+      <div class="welcome-row"><div><div class="eyebrow">SOYBEAN ODYSSEY / WORLD 01</div><h1>出发吧，小豆子！</h1><p>走进田野、工坊与港口，发现一粒黄豆背后的世界。</p></div><div class="level-chip">探索者 <b id="level">Lv.1</b></div></div>
+      <div class="game-frame">
+        <div class="scene-toolbar"><span class="live-dot"></span><span>黄豆世界</span><span class="toolbar-hint">点击地点探索 · 方向键 / WASD 移动</span><button id="mapHelp" class="help-btn" aria-label="操作说明">?</button></div>
+        <div class="world" id="world">
+          <img class="world-art" src="./assets/soybean-world-map.png" alt="黄豆世界手绘地图">
+          <div class="world-vignette"></div><div class="route-line route-a"></div><div class="route-line route-b"></div>
+          <div id="hotspots" class="hotspots"></div><div id="avatar" class="avatar" role="img" aria-label="玩家小黄豆"><span>🫘</span><i></i></div>
+          <div class="world-tip" id="worldTip">先去田野看看吧！</div><div class="map-legend"><span>✦ 可探索地点</span><span>● 已留下足迹</span></div>
+        </div>
+        <div class="controls-bar"><span>⌨️ <b>移动</b>：W A S D / ↑ ↓ ← →</span><span>🖱️ <b>探索</b>：点击地图地点</span><span>🎒 <b>收集</b>：解锁物件与知识</span></div>
+      </div>
+      <div class="quest-strip"><div class="quest-icon">🧭</div><div class="quest-copy"><small>当前主线任务</small><b id="questTitle">第一粒种子：认识大豆的来处</b><span id="questDesc">前往金色田野，找到第一条历史线索。</span></div><div class="quest-progress"><b id="questCount">0/6</b><div class="progress-track"><i id="questBar"></i></div></div></div>
+    </section>
+    <aside class="side-column">
+      <section class="panel footprint-panel"><div class="panel-heading"><div><span class="eyebrow">YOUR JOURNEY</span><h2>探索足迹</h2></div><span class="footprint-icon">🗺️</span></div>
+        <div class="progress-summary"><div class="progress-ring" id="progressRing"><div><b id="progressNum">0%</b><small>已探索</small></div></div><div class="summary-copy"><b id="progressLabel">旅程刚刚开始</b><span id="progressText">去地图上发现第一个地点吧。</span></div></div>
+        <div class="footprint-map" id="footprintMap"><div class="mini-path"></div><div class="mini-stops" id="miniStops"></div></div><div class="footprint-list" id="footprintList"></div>
+      </section>
+      <section class="panel collection-panel"><div class="panel-heading"><div><span class="eyebrow">COLLECTION</span><h2>随身背包</h2></div><span class="bag-count" id="bagCount">0 / 6</span></div><div class="inventory" id="inventory"><div class="empty-bag">🎒<span>探索后收集的物件<br>会放在这里</span></div></div></section>
+      <section class="panel badge-panel"><div class="panel-heading"><div><span class="eyebrow">ACHIEVEMENTS</span><h2>旅行徽章</h2></div>🏅</div><div class="badges" id="badges"><div class="badge locked"><span>🌱</span><small>初见田野</small></div><div class="badge locked"><span>🧭</span><small>四处探访</small></div><div class="badge locked"><span>📚</span><small>知识收藏家</small></div></div></section>
+    </aside>
+  </main>
+  <footer>一个以食物为入口的数字人文探索原型 <span>·</span> 历史线索均附参考来源，欢迎继续补充与校订</footer>
+</div>
+<div class="modal-backdrop" id="modal" aria-hidden="true"><article class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <button class="modal-close" id="closeModal" aria-label="关闭">×</button><div class="modal-cover" id="modalCover">🌾<span id="modalRegion">第一站</span></div>
+  <div class="modal-content"><div class="eyebrow">FIELD NOTES / DISCOVERY</div><h2 id="modalTitle">金色田野</h2><p class="modal-summary" id="modalSummary"></p><div class="story-block"><b>📖 发现记录</b><p id="modalStory"></p></div><div class="fact-block"><b>💡 知识线索</b><p id="modalFact"></p></div><div class="source-block"><b>🔎 延伸阅读</b><div id="modalSources"></div></div><div class="reward-row" id="rewardRow"></div><button class="primary-btn" id="continueBtn">收下发现，继续旅行 <span>→</span></button></div>
+</article></div><div class="toast" id="toast"></div>
+<script src="./app.js"></script>
+</body></html>

@@ -1,0 +1,37 @@
+[
+  {
+    "from": "field",
+    "to": "mill",
+    "label": "留下来加工"
+  },
+  {
+    "from": "field",
+    "to": "harbor",
+    "label": "装船外运"
+  },
+  {
+    "from": "mill",
+    "to": "workshop",
+    "label": "继续制作豆腐"
+  },
+  {
+    "from": "workshop",
+    "to": "market",
+    "label": "进入地方市场"
+  },
+  {
+    "from": "workshop",
+    "to": "table",
+    "label": "端上餐桌"
+  },
+  {
+    "from": "harbor",
+    "to": "market",
+    "label": "抵达集市"
+  },
+  {
+    "from": "market",
+    "to": "table",
+    "label": "成为日常食物"
+  }
+]
